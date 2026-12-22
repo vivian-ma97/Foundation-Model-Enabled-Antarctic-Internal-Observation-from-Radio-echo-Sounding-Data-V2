@@ -1,0 +1,33 @@
+[Home](../../README.md)  /  [News](../../guide/updates.md)  /  [Papers](../../papers/README.md)  /  [Datasets](../../datasets/README.md)  /  [Code](../../code/README.md)  /  [Review guide](../../guide/README.md)
+
+[Basal structures & materials](README.md) / Water bodies
+
+# A Multiscale Segment-Based Subglacial Water Body Identification Method According to Dry-Wet Transition Characteristics
+
+**Dailiang Wang, Tiantian Feng, Jinyu Jia, Hui Dong, Tong Hao**
+
+*IEEE Transactions on Geoscience and Remote Sensing* · 2024 · Ref. 104 · 10.1109/tgrs.2024.3508801
+
+[Publisher](https://doi.org/10.1109/tgrs.2024.3508801)  ·  [Citation](#citation)  ·  [Original index entry](../../guide/records.md#record-03)
+
+> These excerpts were extracted from the source paper. Check quotations, numerical results and equations against the linked publication.
+
+## Abstract
+
+Mapping the distribution of subglacial water bodies (SWBs) in Antarctica using radio echo sounding (RES) data is of great significance for understanding subglacial hydrology, the mass balance of Antarctic ice sheet, biology, and so on. However, existing methods for identifying SWBs mostly focus on utilizing the characteristics of radar echoes at the individual trace level to pinpoint areas that consist of subglacial water, leading to discontinuities in the identification results. In this article, a novel multiscale segment-based SWB identification method according to basal dry–wet transition characteristics is proposed and applied to the RES data collected in the Antarctic’s Gamburtsev Province (AGAP) in East Antarctica. The identification results of SWBs with high, medium, and low confidence levels are provided and compared to the existing inventories of SWBs. It is found that 96.06% of the SWBs in the inventories can be identified, with 87.40% in quantity and 84.73% in length identified with high confidence, and 8.66% in quantity and 8.45% in length identified with medium confidence. In addition, some SWBs with high confidence that are not recorded in the inventories are identified by using the proposed method. The distribution of identified SWBs with high confidence is clustered and shows high consistency with inventorial SWBs. Three characteristics, including subglacial depth, hydraulic gradient, and abruptness index, of identified SWBs with different confidence levels are statistically analyzed, demonstrating rationality and consistency with the characteristics of the subglacial ice–water interface. The SWB identification results contribute valuable insights for a better understanding of subglacial environment in the AGAP region.
+
+## Conclusion
+
+In this study, a novel segment-based SWB identification method is proposed and applied to the RES data collected in the AGAP region in East Antarctica. The continuity of SWB identification results is ensured by segmenting the profile according to the locations of local maximum dry–wet transition characteristics. The confidence levels of the identified SWBs are also provided by quantifying local variations in basal reflectivity. Our multiscale strategy enables the detection of dry–wet transition characteristics with varying lengths around SWBs with different lengths, guaranteeing that SWBs are not overlooked due to the use of unsuitable scales. Despite the generation of numerous candidate segments through the multiscale detection strategy, applying geophysical constraints proves to be an effective method for distinguishing SWBs from these candidates. The identification results of SWBs with different confidence levels are given in the AGAP region. The results show the identification rate for the inventories of [18] and [50] is 96.06% in terms of quantity and 93.55% in terms of length. Among this, 87.40% by quantity and 84.73% by length are classified as high confidence, 8.66% by quantity and 8.45% by length are classified as medium confidence, and the rest are classified as low confidence. In addition, some additional SWBs with high confidence that are not reported in the inventories are also identified by using the proposed method. The distribution of identified SWBs with high confidence is clustering and aligns closely with the inventorial SWBs. This study also analyzed three characteristics of the identified SWBs: subglacial depth, hydraulic gradient, and abruptness index. Most SWBs identified with high and medium confidence levels are located at about 3200 m beneath the ice surface, while those identified with low confidence accumulate at two subglacial depths: one above 3000 m and the other below 2500 m. This suggests that SWBs identified with low confidence at shallower depths may represent wet basal areas. The hydraulic gradient of identified SWBs with high confidence is lower compared to those with medium and low confidences, aligning with the observation that subglacial water tends to accumulate in areas with lower hydraulic gradients. Furthermore, the echo shapes of SWBs with higher confidence demonstrate greater abruptness, consistent with the characteristics of the ice–water interface. Nevertheless, comparing the maximum reflectivity over a candidate segment to a reflectivity threshold may result in misclassifying areas as SWBs, particularly those consisting of flat, smooth, but dry sediments that contain only small patches or channels of water. Therefore, it is necessary to confirm the presence of water in conjunction with other observations, while SWBs identified with low or medium confidence levels should be treated with particular caution. These SWB identification results contribute valuable insights into understanding the subglacial environment in the AGAP region. Furthermore, the proposed method has potential applicability to other Antarctic regions with similar subglacial characteristics to AGAP, even in the absence of known SWBs. However, if the subglacial characteristics differ significantly from those of the AGAP region, the constraint values would need to be redetermined based on either known SWBs in that region or theoretical values of typical basal material.
+
+<!-- end of reading notes -->
+
+## Citation
+
+```text
+Dailiang Wang, Tiantian Feng, Jinyu Jia, Hui Dong, Tong Hao (2024). A Multiscale Segment-Based Subglacial Water Body Identification Method According to Dry-Wet Transition Characteristics. IEEE Transactions on Geoscience and Remote Sensing. https://doi.org/10.1109/tgrs.2024.3508801
+```
+
+---
+
+[Papers (15)](../../papers/04-basal-environments/README.md) ·  [Datasets (6)](../../datasets/04-basal-environments/README.md) ·  [Code (3)](../../code/04-basal-environments/README.md)
