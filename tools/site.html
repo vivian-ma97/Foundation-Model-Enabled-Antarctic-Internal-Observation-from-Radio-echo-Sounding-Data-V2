@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antarctic radio-echo sounding</title>
+<style>
+:root{--ink:#15252d;--grey:#50606a;--rule:#cdd4d3;--red:#993e23;--blue:#155976;--paper:#f9f8f4;--serif:Georgia,"Times New Roman","Songti SC","STSong","SimSun",serif;--mono:"Cascadia Mono",Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.53 "Segoe UI","Microsoft YaHei",Arial,sans-serif}
+body:has(dialog[open]){overflow:hidden}
+a,button{color:var(--blue);text-decoration:none;cursor:pointer}
+input,button,select{font:inherit}
+button{background:none;padding:0;border:0;text-align:inherit}
+button:hover,a:hover{color:var(--red);text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:2px solid #bd5327;outline-offset:4px}
+p,h1,h2,h3,figure{margin:0}
+h1,h2,h3,.serif{font-family:var(--serif);font-weight:normal;line-height:1.14}
+:lang(zh) :is(h1,h2,.serif){font-weight:600}
+[hidden]{display:none!important}
+.wrap{width:min(1192px,92%);margin:0 auto}
+.bar,.brand,.actions,.inline,.row,.sectionhead,.numbers,.tabs,.find,.stats,.tools,.meta,.end,.legend,.readout{display:flex;align-items:center}
+.bar,.sectionhead,.row,.end,.numbers,.stats,.readout{justify-content:space-between}
+.bar{padding:17px 0 14px;border-bottom:2px solid var(--ink);gap:20px}
+.brand{font:600 22px/1 var(--serif);letter-spacing:-.4px;color:var(--ink);gap:16px}
+.brand small,.small,.ref,.st,.chapter em,.label{font:12px/1.35 var(--mono);text-transform:uppercase;letter-spacing:1.1px}
+.brand small{color:var(--grey);border-left:1px solid #a5acad;padding-left:15px}
+.actions{gap:26px;font-size:14px}
+.actions a,.actions button,.end button{color:var(--ink)}
+.actions .lang{font-weight:650;padding-left:18px;border-left:1px solid #bec4c5}
+.intro{padding:28px 0 23px}
+h1{font-size:clamp(34px,4.2vw,57px);letter-spacing:-1.9px}
+h1:lang(zh){letter-spacing:.05em;font-size:clamp(30px,3.6vw,48px)}
+.intro .row{align-items:baseline;gap:15px;flex-wrap:wrap}
+.intro p{font-family:var(--serif);font-size:16.5px;line-height:1.36;color:var(--grey);margin-top:10px;font-style:italic}
+.intro time{color:var(--red);font:14px var(--mono);white-space:nowrap}
+.opening{display:grid;grid-template-columns:minmax(0,1.79fr) minmax(318px,1fr);gap:40px;align-items:start}
+.figbtn{display:block;width:100%;background:white;cursor:zoom-in}
+.figbtn img,#full{display:block;width:100%;height:auto;background:white}
+figcaption,.note,.byline,.info,#hint,.end{font-size:14px;color:var(--grey);line-height:1.55}
+figcaption{display:flex;gap:14px;justify-content:space-between;padding-top:10px}
+figcaption b{color:var(--ink);font-weight:650}
+figcaption button{white-space:nowrap;align-self:start;font-size:13px}
+.chapters{border-top:1px solid var(--ink);padding-top:11px}
+.chapters h2{font-size:25px;margin-bottom:11px}
+.chapter{display:grid;grid-template-columns:60px 1fr 15px;align-items:baseline;padding:14px 0 13px;border-top:1px solid var(--rule);width:100%;color:var(--ink)}
+.chapter em{color:var(--red);font-size:12.5px;letter-spacing:0;white-space:nowrap}
+.chapter strong{font:normal 21px/1.22 var(--serif);display:block}
+.chapter span small{display:block;color:var(--grey);font-size:13px;margin-top:4px}
+.chapter i{font:16px var(--mono);color:var(--grey);justify-self:end}
+.chapter:hover{text-decoration:none}
+.chapter:hover strong{text-decoration:underline;text-underline-offset:4px}
+.chapter:lang(zh) strong{font:600 17px/1.4 "Microsoft YaHei",sans-serif}
+.chapters .inline{border-top:1px solid var(--rule);padding-top:13px;margin:0;font-weight:600}
+#updates,#profile,#library{margin-top:36px;scroll-margin-top:15px;border-top:2px solid var(--ink)}
+.sectionhead{gap:11px 24px;flex-wrap:wrap;padding:16px 0}
+.sectionhead h2{font-size:32px;letter-spacing:-.55px}
+.sectionhead h2:lang(zh){font-size:27px;letter-spacing:.035em}
+.sectionhead button{font-size:14px;font-weight:600}
+.newsrow{display:grid;grid-template-columns:198px minmax(0,1fr) 165px;align-items:baseline;gap:22px;border-top:1px solid var(--rule);padding:14px 0}
+.newsrow .loc{color:var(--red);font-size:14px;font-weight:600}
+.newsrow button{font:21px/1.3 var(--serif);color:var(--ink)}
+.newsrow button:lang(zh){font:600 17px/1.5 "Microsoft YaHei",sans-serif}
+.newsrow p{font-size:14px;margin-top:4px;color:var(--grey)}
+.newsrow a{font-size:14px;text-align:right}
+#profile .label{font-size:13px;color:var(--grey);letter-spacing:.3px}
+#profile .lead{max-width:950px;color:#3a4d57;margin-bottom:17px}
+.legend{flex-wrap:wrap;justify-content:space-between;gap:8px 16px;font-size:14px;padding:4px 0 12px}
+.legend input,.tools input{accent-color:var(--blue)}
+.legend label,.tools label{cursor:pointer}
+.legend .sm{display:flex;align-items:center;gap:15px}
+.legend b{font-weight:500}
+.legend b:before{content:'';display:inline-block;width:23px;height:3px;margin-right:6px;background:#18749d;vertical-align:middle}
+.legend .bed:before{background:#c44315}
+.plot{margin:0 8px 0 31px;position:relative}
+#field{width:100%;position:relative;aspect-ratio:3.633;background:white;cursor:crosshair;touch-action:pan-y}
+#field img,#field svg{display:block;position:absolute;width:100%;height:100%;inset:0;pointer-events:none}
+#field svg{overflow:visible}
+#field polyline,#field line{vector-effect:non-scaling-stroke;fill:none;stroke-width:2.1}
+#field line{stroke-width:1.2;stroke:#071d2f;stroke-dasharray:4 3}
+#field circle{stroke:white;stroke-width:1.5}
+#xticks,#yticks{font:12px/1.3 var(--mono);color:var(--grey)}
+#yticks span{position:absolute;right:calc(100% + 8px);transform:translateY(-50%)}
+#xticks{position:relative;height:25px}
+#xticks span{position:absolute;top:5px;transform:translateX(-50%)}
+#slide{display:block;width:100%;margin:0;accent-color:var(--red)}
+.readout{font:14px/1.6 var(--mono);font-variant-numeric:tabular-nums;gap:8px 18px;flex-wrap:wrap;margin:12px 0 8px}
+.readout b{font-weight:600;color:var(--red)}
+.note a{font-weight:500}
+#library{padding-bottom:26px}
+.numbers{gap:15px;border-bottom:1px solid var(--rule);padding:10px 0}
+.tabs{gap:26px}
+.tabs button{white-space:nowrap;color:var(--grey);padding:4px 0;font-size:18px;font-weight:600}
+.tabs [aria-pressed=true]{color:var(--ink);box-shadow:0 2px var(--red)}
+.count{color:var(--red);font:14px var(--mono);margin-left:7px}
+.find{gap:8px;width:min(44%,435px);padding:9px 12px;border:1px solid #a6b1b3;background:white}
+.find svg{width:18px;flex-shrink:0}
+.find input{border:0;background:none;width:100%;min-width:0;font-size:15px;color:var(--ink)}
+.find:focus-within{outline:2px solid var(--blue)}
+.find input:focus{outline:0}
+.grid{display:grid;grid-template-columns:230px minmax(0,1fr);gap:44px;align-items:start;padding:20px 0}
+aside{position:sticky;top:18px}
+aside h2{padding:6px 0 12px;color:var(--grey)}
+.layers button{display:grid;grid-template-columns:24px 1fr auto;align-items:baseline;gap:5px;color:var(--ink);padding:11px 0;border-top:1px solid var(--rule);font-size:15px;width:100%}
+.layers span{font:13px var(--mono);color:var(--grey)}
+.layers button[aria-pressed=true]{font-weight:650;color:var(--red)}
+.info{font-size:13px;margin-top:12px;border-top:1px solid var(--rule);padding-top:14px}
+.info button{display:block;padding-top:12px}
+.stats{gap:9px 15px;flex-wrap:wrap}
+.stats h2{font-size:26px}
+.stats h2:lang(zh){font-size:21px}
+.num{color:var(--grey);font:15px var(--mono);margin-left:7px}
+.tools{gap:13px;font-size:14px;flex-wrap:wrap}
+select{color:var(--ink);border:1px solid #aab6bb;background:white;padding:5px 7px}
+#hint{margin:9px 0 0}
+#items{margin-top:13px}
+article,.empty{padding:17px 0 19px;border-top:1px solid var(--rule)}
+.meta,.inline{gap:5px 16px;font-size:14px;color:var(--grey);flex-wrap:wrap}
+.tag,.meta .st{color:var(--red);font-size:13px;letter-spacing:.15px}
+.meta .st{text-transform:none;font-family:inherit}
+h3{margin:7px 0;font-size:23px;font-weight:normal;line-height:1.24}
+.paper-title{font-family:var(--serif);color:var(--ink)}
+.inline{margin-top:11px}
+.byline{overflow-wrap:anywhere}
+.desc{margin-top:7px;font-size:15px}
+.end{padding:20px 0 32px;gap:12px;border-top:1px solid var(--rule);font-size:13px}
+dialog{border:0;max-height:93vh;padding:0;color:var(--ink);width:min(750px,95vw);box-shadow:0 8px 60px #14232830}
+dialog::backdrop{background:#14252ed4}
+.dialogbar{position:sticky;top:0;background:#fff;z-index:3;border-bottom:1px solid var(--rule);padding:9px 24px}
+.close{font-size:26px;line-height:32px;width:34px;text-align:center}
+#content{padding:22px 26px 32px;overflow-wrap:anywhere}
+#content h2{font:normal 27px/1.22 var(--serif);margin:10px 0}
+#content h3{margin:20px 0 7px;font-size:21px}
+#content p{margin:10px 0;line-height:1.7}
+#content .inline{margin:15px 0}
+#content .cite{background:var(--paper);padding:14px;font-size:14px;user-select:all}
+#content details{border-top:1px solid var(--rule);padding:10px 0}
+#content summary{cursor:pointer;font-weight:600}
+dialog.zoom{width:96vw;max-width:1900px}
+.zoom #content{padding:8px;overflow:auto}
+#full{cursor:zoom-in}
+#full.original{width:auto;max-width:none;cursor:zoom-out}
+@media(max-width:1090px){
+.opening{grid-template-columns:minmax(0,1.55fr) minmax(310px,1fr);gap:24px}.chapter{padding:10px 0;grid-template-columns:53px 1fr 14px}.chapter strong{font-size:19px}.chapter span small{font-size:12.5px}.chapters h2{font-size:22px}.brand small{display:none}.actions{gap:21px}.grid{gap:25px;grid-template-columns:205px minmax(0,1fr)}.newsrow{grid-template-columns:155px 1fr 140px}
+}
+@media(max-width:825px){
+.opening{display:block}.chapters{margin-top:22px}.chapter{padding:12px 0;grid-template-columns:65px minmax(0,1fr) 15px}.chapter strong{font-size:21px}.actions{gap:15px}.actions .guide{display:none}.grid{display:block}aside{position:static}.layers{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.info{display:none}.layers button{font-size:14px}.stats{margin-top:15px;border-top:1px solid var(--ink);padding-top:15px}.tabs{gap:17px}.newsrow{grid-template-columns:1fr auto;gap:6px}.newsrow div{grid-area:2/1/3/3}.bar{padding:16px 0 12px}.intro p{font-size:16px}
+}
+@media(max-width:620px){
+.brand{font-size:18px}.bar{gap:10px}.actions a[href="#updates"],.actions a[href="#profile"]{display:none}.actions{font-size:13px;gap:10px}.actions .lang{padding-left:10px}.intro{padding:19px 0}.intro p{font-size:14px}.intro .row{gap:4px}h1{font-size:33px;letter-spacing:-1px}.intro time{font-size:12px}.intro h1:lang(zh){font-size:28px}.chapter strong{font-size:19px}.chapter span small{font-size:12.5px}.chapter{grid-template-columns:53px 1fr 12px}.chapter:lang(zh) strong{font-size:16px}.chapters .inline{gap:8px 15px}
+figcaption{font-size:12px;gap:7px}figcaption button{font-size:12px}
+.numbers{flex-direction:column-reverse;gap:11px}.tabs{width:100%;justify-content:space-between;gap:6px}.tabs button{font-size:16px}.count{font-size:13px;margin-left:5px}.find{width:100%}.find input{font-size:16px}
+.layers{gap:0 10px}.layers button{font-size:13px;grid-template-columns:17px 1fr auto;gap:3px;padding:9px 0}.layers span{font-size:11px}
+.stats h2{font-size:22px}h3{font-size:20px}.meta,.inline{font-size:13px;gap:6px 12px}.sectionhead h2,.sectionhead h2:lang(zh){font-size:23px}.sectionhead{padding:14px 0;gap:7px}.newsrow button{font-size:19px}.newsrow p,.note,#profile .lead{font-size:14px}.newsrow a,.newsrow .loc{font-size:13px}
+#field{aspect-ratio:2.32}#field polyline{stroke-width:1.3}.legend{font-size:12px}.readout{font-size:12px;gap:2px 12px}.plot{margin-left:23px}#xticks,#yticks{font-size:10px}.dialogbar{padding:8px 15px}#content{padding:16px}.end span:nth-child(2){display:none}#content h2{font-size:21px}
+#updates,#profile,#library{margin-top:26px}
+}
+#paperHeading{font:normal clamp(28px,3.05vw,43px)/1.14 var(--serif);letter-spacing:-.6px;max-width:1155px;text-wrap:balance}
+.intro p{font:16px/1.5 "Segoe UI",sans-serif;color:var(--grey)}#subjects{gap:8px 15px}#subjects button,#subjects a{font-size:15px}#subjects span{color:#788b97}
+.intro{padding:24px 0 21px}
+@media(max-width:620px){#paperHeading{font-size:24px;line-height:1.16;text-wrap:pretty}.intro p{font-size:13px}.intro{padding:17px 0}#subjects{gap:4px 9px}#subjects button,#subjects a{font-size:14px}}
+</style>
+</head>
+<body>
+<header class="wrap bar">
+<div class="brand">RES-Foundation <small data-i="mast"></small></div>
+<nav class="actions"><button class="guide" data-i="guide"></button><a id="git" target="_blank" rel="noopener noreferrer">GitHub ↗</a><button id="lang" class="lang"></button></nav>
+</header>
+<main class="wrap">
+<section class="intro">
+<h1 id="paperHeading" lang="en">__REVIEW__</h1>
+<div class="row"><p lang="en">Qian Ma · Li He · Wenhao Luo · Chen Lv · Tiantian Feng · Tong Hao</p><time datetime="2026-12-22" data-i="time"></time></div>
+<nav id="subjects" class="inline"></nav>
+</section>
+<div class="opening">
+<figure>
+<button class="figbtn" id="figbtn"><img width="2512" height="1444" src="__FIG1__" id="fig1" alt="Figure 1. Scientific motivation and conceptual pathway for Antarctic radio-echo sounding interpretation"></button>
+<figcaption><span><b data-i="fig"></b> <span data-i="caption"></span></span><button id="expand" data-i="zoom"></button></figcaption>
+</figure>
+<section class="chapters"><h2 data-i="contents"></h2><div id="chapters"></div><div class="inline" id="jump"></div></section>
+</div>
+<section id="updates">
+<div class="sectionhead"><h2 data-i="newsTitle"></h2><button id="allnew" data-i="shownews"></button></div>
+<div id="brief"></div>
+</section>
+<section id="profile">
+<div class="sectionhead"><h2 data-i="profile"></h2><span class="label">MCRDS  /  20090109_04_019</span></div>
+<p class="lead" data-i="flight"></p>
+<div class="legend"><div class="sm"><b data-i="surf"></b><b class="bed" data-i="bed"></b></div><label><input id="toggle" type="checkbox" checked> <span data-i="overlay"></span></label><span data-i="axes"></span></div>
+<div class="plot">
+<div id="field"><img src="__RADAR__" alt="AGAP–GAMBIT radar echoes from a 48.45 km profile" draggable="false"><svg id="trace" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g id="picks"><polyline id="sLine" stroke="#18749d"/><polyline id="bLine" stroke="#c44315"/></g><line id="probe" y1="0" y2="100%"/><circle id="ping" fill="#c44315" r="4"/></svg>
+<div id="yticks"></div></div><div id="xticks"></div>
+<input id="slide" type="range" min="0" max="1616" value="205">
+</div>
+<div class="readout" id="readout"></div>
+<p class="note"><span data-i="profileNote"></span> <a href="https://pgg.ldeo.columbia.edu/data/agap-gambit" target="_blank" rel="noopener noreferrer" data-i="archive"></a></p>
+</section>
+<section id="library">
+<div class="numbers">
+<nav class="tabs" id="tabs"></nav>
+<label class="find">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="10" cy="10" r="7.3"/><path d="M16 16L22 22"/></svg>
+<input type="search" id="search" autocomplete="off" spellcheck="false">
+</label>
+</div>
+<div class="grid">
+<aside><h2 class="small" data-i="target"></h2>
+<div class="layers" id="layers"></div>
+<div class="info"><p data-i="info"></p><button class="guide" data-i="guide"></button></div>
+</aside>
+<div>
+<div class="stats"><h2 aria-live="polite" id="result"></h2><div class="tools"><label><input type="checkbox" id="recentOnly"> <span data-i="justnew"></span></label><button id="clear" data-i="reset"></button><select id="sort"></select></div></div>
+<p id="hint"></p>
+<div id="items"></div>
+</div>
+</div>
+</section>
+</main>
+<footer class="wrap end"><span>RES-Foundation  /  <button class="guide" data-i="guide"></button></span><span data-i="offline"></span><span><button id="top" data-i="top"></button></span></footer>
+<dialog id="dialog" aria-labelledby="dt"><div class="dialogbar row"><span class="small" id="label"></span><button class="close" id="close" autofocus>×</button></div><div id="content"></div></dialog>
+<script type="application/json" id="catalog">__LIB__</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const db = JSON.parse($('catalog').textContent);
+const repo = 'https://github.com/'+db.repo;
+const originalIndex = repo+'/blob/'+encodeURIComponent(db.branch)+'/guide/records.md';
+const groups = Object.fromEntries(db.groups.map(g=>[g.id,g]));
+const types = ['papers','data','code'];
+const papers = new Map(db.papers.map(p=>[p.id,p]));
+let zh = navigator.language.toLowerCase().startsWith('zh');
+let kind = 'papers', layer='all', order='depth';
+const dictionary = {
+  guide:['Review guide','综述导读'],mast:['Research collection','冰雷达研究资料库'],heading:['Antarctic radio-echo sounding','南极冰盖雷达探测'],
+  news:['Literature update','近期文献'],section:['Radar profile','实测剖面'],browse:['Catalogue','目录'],time:['22 December 2026','2026 年 12 月 22 日'],
+  fig:['Fig. 1','图 1'],caption:['Airborne radar observations and the proposed framework for Antarctic RES interpretation.','南极机载冰雷达观测与综述提出的基础模型解译框架。'],zoom:['Enlarge ↗','查看原图 ↗'],
+  contents:['In the review','按综述章节浏览'],newsTitle:['Recent studies','近期研究'],shownews:['View all 15 additions →','查看全部 15 篇新增文献 →'],
+  profile:['Gamburtsev Mountains, East Antarctica','东南极甘布尔采夫山脉'],flight:['On 9 January 2009, the AGAP–GAMBIT survey recorded 1,617 traces over 48.45 km here. Compare the bed return near 6 km and 29 km. The surface return stays close to 2 µs.','2009 年 1 月 9 日，AGAP–GAMBIT 航测在这段约 48.45 km 的测线上记录了 1,617 道回波。沿测线对照 6 km 和 29 km 附近的冰底回波，两处冰面回波都在 2 µs 左右。'],
+  surf:['Surface','冰面'],bed:['Bed','冰底'],overlay:['Show file picks','显示原文件拾取线'],axes:['Two-way travel time (µs) / Distance (km)','双程走时（µs） / 沿测线距离（km）'],slider:['Trace number','雷达道序号'],
+  profileNote:['Drag the slider or click on a trace. The two lines come from the recorded Surface and Bottom fields. No model predictions are shown.','拖动滑块或点选剖面可读取当前雷达道。两条线来自原文件的 Surface 和 Bottom 字段。图中未叠加模型预测。'],
+  archive:['Survey details ↗','航测资料 ↗'],justnew:['New additions','仅看新增'],insight:['Findings','研究结果'],boundary:['Interpretation','解读与适用范围'],summary:['Editorial note','编者笔记'],missing:['No pick','缺测'],
+  target:['Observation target','观测对象'],papers:['Papers','论文'],data:['Datasets','数据集'],code:['Code','代码'],
+  all:['All targets','全部层位'],reset:['Reset','重置'],sort:['Sort papers','论文排序'],depth:['By depth','从浅到深'],recent:['Newest first','最新优先'],oldest:['Oldest first','最早优先'],
+  info:['Each work appears under one primary target. Reference numbers follow the review. Data access and code availability vary by provider.','每篇论文按主要观测对象归类。编号对应综述参考文献。数据与代码的开放情况请以来源页为准。'],
+  top:['Back to top ↑','回到顶部 ↑'],offline:['Search works offline. Source links open online.','支持离线检索。外部来源需联网访问。'],
+  search:['Title, author, DOI or [108]','搜索标题、作者、DOI 或编号 [108]'],lookup:['Name, provider, topic or keyword','搜索名称、提供机构、主题或关键词'],
+  notes:['Reading notes','阅读笔记'],copy:['Copy citation','复制引文'],copied:['Copied','已复制'],manual:['Select citation below to copy','请选择下方引文复制'],citation:['Citation','引文'],
+  more:['Further reading','补充阅读'],paper:['Related paper','配套论文'],abstract:['Abstract','英文摘要'],conclusion:['Conclusion','英文结论'],source:['Original index','原始索引'],
+  no:['No matches. Try a different target or keyword.','没有匹配结果，请尝试其他层位或关键词。'],close:['Close','关闭'],
+  notice:['Excerpts were extracted from the source paper. Verify exact wording, numbers and equations with the publication.','以下内容摘自原论文。引用文字、数据及公式请以出版版本为准。'],
+  see:['See also','相关层位'],resource:['Project','项目主页'],dataset:['Open data source','数据来源'],
+  review:['Review companion','综述配套资源'],read:['How to read the collection','如何使用资源库']
+};
+const t=k=>dictionary[k][zh?1:0];
+const nice=g=>zh?g.zh:g.title;
+const esc=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+function link(url,title,cls=''){
+  if(!/^https:\/\//.test(url)) return '';
+  return '<a class="'+cls+'" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(title)+' ↗</a>';
+}
+function paperButton(p,label,cls=''){
+  return '<button class="'+cls+'" data-paper="'+p.id+'">'+esc(label)+'</button>';
+}
+function companion(p){
+  return ['data','code'].flatMap(k=>db[k].filter(r=>r.paper===p.id).map(r=>[k,r]));
+}
+function doi(p){return link(p.url,p.url.includes('arxiv.org')?'arXiv':zh?'论文原文':'Paper','doi')}
+function md(p){
+  return p.old?link(originalIndex+'#record-'+String(p.id).padStart(2,'0'),t('source')):'';
+}
+const chapter=g=>g.id==='m'?'II/IV':g.sec;
+function tag(g){
+  return '<span class="tag '+g.id+'">'+esc(chapter(g))+' · '+esc(zh?g.zh:short[g.id])+'</span>';
+}
+const short={a:'Surface & firn',b:'Englacial layers',c:'Ice–bed interface',d:'Basal environment',m:'Shared methods'};
+const nums=['01','02','03','04','＋'];
+const addedStates={'Journal article':'期刊论文','In press':'优先出版','Conference paper':'会议论文','2027 issue':'2027 年卷期','Preprint':'预印本'};
+const pub=r=>r.status?(zh?addedStates[r.status]:r.status):r.url.includes('arxiv.org')?(zh?'预印本':'Preprint'):'';
+const snip=(arr)=>arr[zh?1:0];
+const subjects=[
+ ['Accumulation, shallow layering and crevasses','积雪累积、浅层层理与冰裂隙'],
+ ['Reflector tracing, dating and layer thickness','反射层追踪、定年与层厚估计'],
+ ['Bed picking, ice thickness and topography','冰底拾取、冰厚与地形重建'],
+ ['Subglacial lakes, bed wetness and basal units','冰下湖、干湿状态与冰底单元'],
+ ['Pretraining, sparse labels and transfer','预训练、稀疏标注与跨区域迁移']
+];
+const highlights=[
+ [76,'Which way does water leave Lake Concordia?','康科迪亚湖的水往哪里流？','A suite of 500 m bed grids shows where small changes in elevation alter the inferred drainage path.','500 m 网格的多组床面重建显示，局部高程差异会改变推断的排水路径。'],
+ [78,'Separating the lake surface from the lake floor','如何区分冰下湖的湖面与湖底？','Secondary echoes on 60 MHz radar film reveal the floors of eight Antarctic lakes.','研究人员重新分析历史 60 MHz 雷达胶片，从次级反射辨认出八座冰下湖的湖底。'],
+ [75,'Comparing repeat flights two years apart','同一测线相隔两年，冰内层发生了什么变化？','A self-supervised network compares MCoRDS-3 profiles collected in 2014 and 2016.','通过配准 2014 年和 2016 年的 MCoRDS-3 剖面，研究人员用自监督特征识别层位变化。'],
+ [70,'What five reflectors tell us about snowfall','五条反射层记录了怎样的积雪变化？','Firn cores tie airborne radar horizons to a surface mass balance record extending back to 1209.','粒雪芯为机载雷达反射层提供年代约束，将表面物质平衡记录延伸至 1209 年。']
+];
+const flight=__FLIGHT__;
+const field=$('field'), slider=$('slide');
+const xmax=flight.km[flight.km.length-1];
+function displayProbe(){
+ const n=Number(slider.value),km=flight.km[n],bottom=flight.bed[n],has=bottom!==null;
+ const pct=(100*km/xmax)+'%';
+ for(const att of ['x1','x2'])$('probe').setAttribute(att,pct);
+ $('ping').setAttribute('cx',pct);$('ping').setAttribute('cy',(100*bottom/45)+'%');
+ $('ping').style.display=has&&$('toggle').checked?'':'none';
+ $('picks').style.display=$('toggle').checked?'':'none';
+ $('readout').innerHTML='<b>'+(zh?'第 '+(n+1)+' 道':'Trace '+(n+1))+'  /  '+km.toFixed(2)+' km</b><span>'+Math.abs(flight.lat[n]).toFixed(4)+'° S  '+flight.lon[n].toFixed(4)+'° E</span><span>'+t('surf')+' '+flight.surface[n].toFixed(2)+' µs  ·  '+t('bed')+' '+(has?bottom.toFixed(2)+' µs':t('missing'))+'</span>';
+ slider.setAttribute('aria-valuetext',$('readout').innerText);
+}
+function drawPlot(){
+ const w=field.clientWidth,h=field.clientHeight;
+ for(const [key,id] of [['surface','sLine'],['bed','bLine']]){
+   const points=flight[key].map((v,i)=>v===null?'':(w*flight.km[i]/xmax).toFixed(2)+','+(h*v/45).toFixed(2)).join(' ');
+   $(id).setAttribute('points',points);
+ }
+ $('xticks').innerHTML=[0,10,20,30,40].map(n=>'<span style="left:'+(100*n/xmax)+'%">'+n+'</span>').join('');
+ $('yticks').innerHTML=[0,10,20,30,40].map(n=>'<span style="top:'+(100*n/45)+'%">'+n+'</span>').join('');
+ slider.setAttribute('aria-label',t('slider'));
+ displayProbe();
+}
+function point(e){
+ const box=field.getBoundingClientRect();
+ const km=Math.min(1,Math.max(0,(e.clientX-box.left)/box.width))*xmax;
+ let lo=0,hi=flight.km.length-1;
+ while(hi-lo>1){const mid=(lo+hi)>>1;if(flight.km[mid]<km)lo=mid;else hi=mid}
+ slider.value=km-flight.km[lo]<flight.km[hi]-km?lo:hi;displayProbe();
+}
+field.onpointerdown=point;
+field.onpointermove=e=>{if(e.buttons===1)point(e)};
+slider.oninput=displayProbe;$('toggle').onchange=displayProbe;
+new ResizeObserver(drawPlot).observe(field);
+function front(){
+ $('chapters').innerHTML=db.groups.map((g,i)=>'<button class="chapter" data-jump="'+g.id+'"><em>'+chapter(g)+'</em><span><strong>'+esc(nice(g))+'</strong><small>'+snip(subjects[i])+'</small></span><i>↓</i></button>').join('');
+ $('jump').innerHTML=types.map(k=>'<button data-jumpkind="'+k+'">'+t(k)+' '+db[k].length+'</button>').join('');
+ $('brief').innerHTML=highlights.map(x=>{
+   const p=papers.get(x[0]);return '<div class="newsrow"><span class="loc">'+esc(zh?p.regionCN:p.region)+'</span><div>'+paperButton(p,x[zh?2:1])+'<p>'+esc(x[zh?4:3])+'</p></div>'+link(p.url,p.author+' '+p.year)+'</div>'
+ }).join('');
+ $('figbtn').setAttribute('aria-label',t('zoom'));
+ drawPlot();
+}
+function browse(g,k,news){
+ kind=k;showTabs();clearFilters();layer=g;$('recentOnly').checked=news;render();
+ $('library').scrollIntoView();
+}
+function expandFigure(){
+ $('dialog').classList.add('zoom');
+ openDialog(t('fig')+'  /  '+t('zoom'),'<div id="dt"><img id="full" alt="'+esc(t('caption'))+'"></div>');
+ $('full').src=$('fig1').src;
+ $('full').onclick=()=>{ $('full').classList.toggle('original') };
+}
+$('dialog').addEventListener('close',()=>{$('dialog').classList.remove('zoom')});
+$('figbtn').onclick=expandFigure;$('expand').onclick=expandFigure;
+$('allnew').onclick=()=>browse('all','papers',true);
+$('recentOnly').onchange=render;
+const terms={
+  a:'雪层 浅层 冰盖表面 粒雪 积雪 snow surface firn',b:'冰内层 层位 内部反射层 追踪 雷达地层 englacial internal horizons',
+  c:'冰底界面 床面 冰厚 地形 ice bed interface bedrock topography',d:'冰下环境 冰底物质 基底 basal subglacial',m:'通用方法 综述 迁移 学习 shared methods'
+};
+const zhTopics={'Few-shot learning':'小样本学习','Change detection':'变化检测','Basal classification':'冰底分类','Accumulation':'积雪累积','Annotation':'标注','Basal units':'冰底单元','Bed wetness':'冰底干湿状态','Benchmark':'基准评测','Boundary detection':'界面检测','Crevasses':'冰裂隙','Denoising':'去噪','Depth hoar':'深霜','Field evidence':'实地观测','Firn thickness':'粒雪厚度','Horizon tracing':'反射层追踪','Ice thickness':'冰厚','Joint mapping':'联合制图','Lake detection':'冰下湖检测','Layer geometry':'层位几何','Layer thickness':'层厚','Layer tracing':'层位追踪','Reconstruction':'重建','Representation learning':'表征学习','Review':'综述','Segmentation':'分割','Simulation':'仿真','Snow layers':'雪层','Snow properties':'积雪属性','Snow thickness':'积雪厚度','Sparse labels':'稀疏标注','Subsurface targets':'冰下目标','Super-resolution':'超分辨率','Topography':'冰下地形','Transfer learning':'迁移学习','Water bodies':'冰下水体','Weak supervision':'弱监督'};
+const norm=v=>String(v).normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[-‐–—_/]/g,' ');
+
+function searchIndex(r,k){
+  const p = k==='papers'?r:papers.get(r.paper);
+  const g=groups[r.group];
+  return norm([r.title,r.org,r.cn,r.en,r.url,g.title,g.zh,g.sec,terms[g.id],
+    p&&[p.title,p.region,p.regionCN,p.status,pub(p),p.summary,p.authors.join(' '),p.doi,p.year,p.source,p.topic,zhTopics[p.topic],p.ref?'['+p.ref+'] ref. '+p.ref:'',...companion(p).map(([,s])=>s.title)].join(' ')].join(' '));
+}
+const index=new Map(types.flatMap(k=>db[k].map(r=>[r,searchIndex(r,k)])));
+function showTabs(){
+  $('tabs').innerHTML=types.map(k=>'<button data-kind="'+k+'" aria-pressed="'+(k===kind)+'">'+t(k)+'<span class="count">'+db[k].length+'</span></button>').join('');
+  $('search').placeholder=t(kind==='papers'?'search':'lookup');
+  $('search').setAttribute('aria-label',$('search').placeholder);
+  $('sort').hidden=kind!=='papers';
+}
+function drawControls(){
+  document.documentElement.lang=zh?'zh-CN':'en';
+  document.title='RES-Foundation · '+t('heading');
+  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
+  $('lang').textContent=zh?'EN':'中文';
+  $('lang').setAttribute('aria-label',zh?'English':'切换到中文');
+  $('git').href=repo;
+  $('close').setAttribute('aria-label',t('close'));
+  $('sort').setAttribute('aria-label',t('sort'));
+  $('sort').innerHTML=['depth','recent','oldest'].map(k=>'<option value="'+k+'">'+t(k)+'</option>').join('');
+  $('sort').value=order;
+  front();
+  showTabs();
+  $('layers').innerHTML=['all',...Object.keys(groups)].map((id,i)=>{
+    const title=i===0?t('all'):(zh?groups[id].zh:short[id]);
+    return '<button data-layer="'+id+'"><span>'+(i?nums[i-1]:'◎')+'</span>'+esc(title)+'<span id="n-'+id+'"></span></button>';
+  }).join('');
+  render();
+}
+function record(r){
+  const g=groups[r.group];
+  let head=tag(g);
+  if(kind==='papers'){
+    head+='<span>'+r.year+'</span><span>'+esc(zh&&zhTopics[r.topic]||r.topic)+'</span><span>'+(r.ref?'['+r.ref+']':t('more'))+'</span>';
+    if(pub(r))head+='<span class="st">'+esc(pub(r))+'</span>';
+    const more = companion(r).map(([k,v])=>link(v.url,t(k)+' · '+v.title)).join('');
+    const author=r.author+(r.authors.length>1?(zh?' 等':' et al.'):'');
+    return '<article><div class="meta">'+head+'</div><h3>'+paperButton(r,r.title,'paper-title')+'</h3><p class="byline">'+esc(author+' · '+r.source)+'</p>'+(r.summary?'<p class="desc">'+esc(snip(r.summary))+'</p>':'')+'<div class="inline">'+paperButton(r,t('notes'))+doi(r)+more+'</div></article>';
+  }
+  const p=papers.get(r.paper);
+  const other=p?companion(p).filter(([k])=>k!==kind).map(([k,v])=>link(v.url,t(k)+' · '+v.title)).join(''):'';
+  return '<article><div class="meta">'+head+'<span>'+esc(r.org)+'</span></div><h3>'+link(r.url,r.title)+'</h3><p class="desc">'+esc(zh?r.cn:r.en)+'</p><div class="inline">'+link(r.url,t(kind==='code'?'resource':'dataset'))+(p?paperButton(p,t('paper')+' · '+p.author+' ('+p.year+')'):'')+other+'</div></article>';
+}
+function render(){
+  const query=norm($('search').value).trim();
+  const chunks=query.split(/\s+/).filter(Boolean);
+  const rows=db[kind].filter(r=>(!$("recentOnly").checked||!!r.added)&&chunks.every(s=>index.get(r).includes(s)));
+  document.querySelectorAll('[data-layer]').forEach(e=>{
+    const active=e.dataset.layer===layer;
+    e.setAttribute('aria-pressed',String(active));
+    e.classList.toggle('picked',active);
+  });
+  for(const id of ['all',...Object.keys(groups)]){
+    $('n-'+id).textContent=id==='all'?rows.length:rows.filter(r=>r.group===id).length;
+  }
+  const visible=rows.filter(r=>layer==='all'||r.group===layer);
+  if(kind==='papers')visible.sort((a,b)=>(order==='depth'?a.group.localeCompare(b.group):0)||
+      (order==='depth'?Number(!!b.added)-Number(!!a.added):0)||(order==='oldest'?a.year-b.year:b.year-a.year)||a.author.localeCompare(b.author));
+  const g=groups[layer];
+  $('result').innerHTML=esc(g?nice(g):t(kind))+'<span class="num">('+visible.length+')</span>';
+  $('hint').textContent=g?(zh?g.cn:g.en):'';
+  $('clear').hidden=!($('recentOnly').checked||query||g||order!=='depth');
+  $('items').innerHTML=visible.map(record).join('')||'<div class="empty">'+t('no')+'<br><button data-clear>'+t('reset')+'</button></div>';
+}
+function openDialog(label,html){
+  $('label').textContent=label;
+  $('content').innerHTML=html;
+  if(!$('dialog').open)$('dialog').showModal();
+  $('dialog').scrollTop=0;
+}
+function showPaper(p){
+  const companions=companion(p).map(([k,v])=>link(v.url,t(k)+' · '+v.title)).join('');
+  const extra=p.also.length?'<p class="note">'+t('see')+' · '+esc(p.also.map(h=>nice(groups[h])).join(' / '))+'</p>':'';
+  const cite=p.authors.join(', ')+' ('+p.year+'). '+p.title.replace(/[. ]+$/,'')+'. '+p.source.replace(/[. ]+$/,'')+'. '+p.url;
+  const sections=p.summary?'<h3>'+t('insight')+'</h3><p>'+esc(snip(p.summary))+'</p><h3>'+t('boundary')+'</h3><p>'+esc(snip(p.scope))+'</p>':p.notes.map((s,i)=>'<details '+(i?'':'open')+'><summary>'+t(i?'conclusion':'abstract')+'</summary><p>'+esc(s).replace(/\n/g,'<br>')+'</p></details>').join('');
+  openDialog(t('notes'),'<div class="meta">'+tag(groups[p.group])+(p.ref?' ['+p.ref+']':t('more'))+'</div><h2 id="dt">'+esc(p.title)+'</h2><p>'+esc(p.authors.join(', '))+'</p><p class="byline">'+esc(p.source+' · '+p.year+' · '+p.doi)+'</p>'+extra+'<div class="inline">'+doi(p)+companions+md(p)+'<button id="copy">'+t('copy')+'</button></div><p class="note">'+(p.summary?esc([t('summary'),pub(p),zh?p.regionCN:p.region].join(' / ')):t('notice'))+'</p>'+sections+'<h3>'+t('citation')+'</h3><div class="cite" id="cite">'+esc(cite)+'</div>');
+  $('copy').onclick=async e=>{
+    const b=e.currentTarget;
+    try{await navigator.clipboard.writeText(cite);b.textContent=t('copied')}
+    catch{b.textContent=t('manual');$('cite').scrollIntoView({block:'center'});window.getSelection().selectAllChildren($('cite'))}
+  };
+}
+function showGuide(){
+  const sections=zh?[
+    ['II  对地观测基础模型','回顾预训练数据、表征学习、模型架构和适配策略。迁移到冰雷达时，需要保留沿测线距离、双程传播时间与反射层顺序。'],
+    ['III  从冰表到冰下','表 III 至表 VI 依次对应表面与浅层粒雪、冰内层、冰底界面及冰底结构与物质。定位冰底界面的研究归入 III-C，判别冰下湖或干湿状态的研究归入 III-D。'],
+    ['IV–VI  研究框架、评测与路线图','综述提出南极冰雷达基础模型的发展路线。建议按区域、雷达系统或航次留出测试集，并检验反射层连续性、物理一致性与预测不确定性。'],
+    ['如何检索','例如搜索 [108]、IRHMapNet 或“冰下湖”。每篇论文只在主要观测层位统计一次。补充阅读未标注综述编号。格陵兰等区域的相关工作可供迁移研究参考。新增文献附有中文笔记，原始论文页保留英文摘录和引文，项目开放程度及使用条款以来源页为准。']
+  ]:[
+    ['II  Earth observation foundation models','The review covers pretraining data, representation learning, architectures and adaptation. Transfer to radar imagery requires preserving along-track geometry, travel time and reflector order.'],
+    ['III  From the surface to the bed','Tables III–VI cover the four observation targets in the contents. Papers locating the bed belong to III-C. Studies inferring water or basal conditions belong to III-D.'],
+    ['IV–VI  Framework, evaluation and roadmap','The review proposes a development path for Antarctic RES foundation models. Proposed tests hold out regions, radar systems or campaigns and assess reflector continuity, physical consistency and uncertainty.'],
+    ['Finding resources','Search for [108], IRHMapNet or a keyword. Each paper is counted once, by its primary target. Further reading has no review number. Studies from other regions, including Greenland, provide context for transfer. Consult the original providers for terms of use.']
+  ];
+  openDialog(t('review'),'<h2 id="dt">__REVIEW__</h2>'+sections.map(([h,p])=>'<h3>'+esc(h)+'</h3><p>'+esc(p)+'</p>').join('')+'<div class="inline">'+link(repo,'GitHub')+link(originalIndex,t('source'))+'</div>');
+}
+function clearFilters(){$('recentOnly').checked=false;layer='all';order='depth';$('sort').value=order;$('search').value='';render()}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const d=b.dataset;
+  if(d.jump)browse(d.jump,'papers',false);
+  else if(d.jumpkind)browse('all',d.jumpkind,false);
+  else if(d.layer){
+    layer=d.layer;render();
+
+  }else if(d.kind){
+    kind=d.kind;showTabs();render();$('tabs').querySelector('[aria-pressed=true]').focus({preventScroll:true});
+  }else if(d.paper!==undefined)showPaper(papers.get(+d.paper));
+  else if(b.classList.contains('guide'))showGuide();
+  else if(b.id==='clear'||d.clear!==undefined)clearFilters();
+  else if(b.id==='lang'){zh=!zh;drawControls()}
+  else if(b.id==='close')$('dialog').close();
+  else if(b.id==='top')window.scrollTo(0,0);
+});
+$('search').oninput=render;
+$('sort').onchange=e=>{order=e.target.value;render()};
+$('dialog').onclick=e=>{
+  const r=$('dialog').getBoundingClientRect();
+  if(e.target===$('dialog')&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))$('dialog').close();
+};
+drawControls();
+</script>
+</body>
+</html>

@@ -1,0 +1,2614 @@
+{
+  "repo": "vivian-ma97/Foundation-Model-Enabled-Antarctic-Internal-Observation-from-Radio-echo-Sounding-Data-V2",
+  "groups": [
+    {
+      "id": "a",
+      "folder": "01-surface-firn",
+      "title": "Surface & shallow firn",
+      "zh": "表面与浅层粒雪",
+      "sec": "III-A",
+      "tab": "III",
+      "en": "Which radar echoes reveal snow accumulation, buried layers and crevasses near the surface?",
+      "cn": "如何从浅层雷达回波识别积雪、埋藏层与冰裂隙？"
+    },
+    {
+      "id": "b",
+      "folder": "02-englacial-layers",
+      "title": "Englacial layers & internal structures",
+      "zh": "冰内层与内部结构",
+      "sec": "III-B",
+      "tab": "IV",
+      "en": "How can we trace a reflector across a flight line while preserving the order and spacing of adjacent horizons?",
+      "cn": "如何沿测线追踪反射层，并保持相邻层位的顺序和间距？"
+    },
+    {
+      "id": "c",
+      "folder": "03-ice-bed",
+      "title": "Ice–bed interface mapping",
+      "zh": "冰底界面制图",
+      "sec": "III-C",
+      "tab": "V",
+      "en": "Where is the bed, how thick is the ice, and what topography lies between flight lines?",
+      "cn": "冰底在哪里？冰有多厚？如何重建测线之间的冰下地形？"
+    },
+    {
+      "id": "d",
+      "folder": "04-basal-environments",
+      "title": "Basal structures & materials",
+      "zh": "冰底结构与物质",
+      "sec": "III-D",
+      "tab": "VI",
+      "en": "What do basal echoes tell us about water, bed conditions and subsurface targets?",
+      "cn": "冰底回波能为冰下水体、干湿状态和冰下目标提供哪些证据？"
+    },
+    {
+      "id": "m",
+      "folder": "05-shared-methods",
+      "title": "Shared methods & synthesis",
+      "zh": "通用方法与综述",
+      "sec": "II / IV",
+      "tab": "VII",
+      "en": "Which methods can be adapted across targets, and what evidence is available for transfer?",
+      "cn": "哪些方法可以跨目标复用？目前有哪些迁移证据？"
+    }
+  ],
+  "data": [
+    {
+      "group": "a",
+      "title": "Snow radar profiles",
+      "org": "NSIDC  ·  IRSNO1B v2",
+      "en": "Geolocated snow radar echoes from Operation IceBridge. Select Antarctic survey flights before comparing campaigns.",
+      "cn": "IceBridge 雪雷达回波剖面，比较不同航次前请筛选南极航线。",
+      "url": "https://nsidc.org/data/irsno1b/versions/2",
+      "paper": null
+    },
+    {
+      "group": "a",
+      "title": "Snow Radar Echogram Dataset",
+      "org": "Open Polar Radar  ·  SRED",
+      "en": "Annotated Greenland snow echograms for layer tracing and transfer studies. Follow the data guide for access.",
+      "cn": "格陵兰雪雷达层位标注，用于追踪及迁移研究，下载方式见数据指南。",
+      "url": "https://gitlab.com/openpolarradar/opr/-/wikis/Machine-Learning-Guide",
+      "paper": null
+    },
+    {
+      "group": "b",
+      "title": "Dome A to South Pole",
+      "org": "British Antarctic Survey  ·  East Antarctica",
+      "en": "Three dated internal reflecting horizons traced with PASIN and PASIN2.",
+      "cn": "使用 PASIN 和 PASIN2 追踪的东南极冰穹 A 至南极点三条定年反射层。",
+      "url": "https://data.bas.ac.uk/full-record.php?id=GB%2FNERC%2FBAS%2FPDC%2F01809",
+      "paper": null
+    },
+    {
+      "group": "b",
+      "title": "Pine Island Glacier",
+      "org": "British Antarctic Survey  ·  West Antarctica",
+      "en": "Four dated internal horizons in the glacier catchment, with ages tied to the WAIS Divide chronology.",
+      "cn": "西南极松岛冰川流域四条定年反射层，年代参考 WAIS Divide 冰芯。",
+      "url": "https://data.bas.ac.uk/full-record.php?id=GB%2FNERC%2FBAS%2FPDC%2F01459",
+      "paper": null
+    },
+    {
+      "group": "b",
+      "title": "IRHMapNet patches",
+      "org": "Zenodo  ·  Radargrams and masks",
+      "en": "Paired radargram patches and binary masks for tracing internal horizons.",
+      "cn": "用于冰内反射层追踪的雷达剖面图块与掩膜。",
+      "url": "https://zenodo.org/records/13985741",
+      "paper": 38
+    },
+    {
+      "group": "c",
+      "title": "IceAnatomy",
+      "org": "Zenodo  ·  Multi-region benchmark",
+      "en": "Radargrams, reference surface and bed picks, and benchmark splits for boundary extraction.",
+      "cn": "多地区冰雷达剖面、冰面与冰底参考标注及基准划分。",
+      "url": "https://zenodo.org/records/14036897",
+      "paper": 43
+    },
+    {
+      "group": "c",
+      "title": "MCoRDS ice thickness",
+      "org": "NSIDC  ·  IRMCR2 v1",
+      "en": "Along-track ice thickness and the locations of the surface and bottom returns.",
+      "cn": "沿测线冰厚和冰面、冰底回波位置。",
+      "url": "https://nsidc.org/data/irmcr2/versions/1",
+      "paper": null
+    },
+    {
+      "group": "c",
+      "title": "Bedmap3",
+      "org": "British Antarctic Survey  ·  Antarctica",
+      "en": "Gridded ice thickness, bed elevation and surface elevation. Check source surveys before independent testing.",
+      "cn": "冰厚、冰底和冰面高程栅格。作为独立验证数据前须核查测线来源。",
+      "url": "https://data.bas.ac.uk/full-record.php?id=GB%2FNERC%2FBAS%2FPDC%2F01615",
+      "paper": null
+    },
+    {
+      "group": "c",
+      "title": "BedMachine Antarctica",
+      "org": "NSIDC  ·  Version 4",
+      "en": "Gridded bed geometry and ice thickness for regional context. Compare provenance with test lines.",
+      "cn": "区域冰底几何和冰厚栅格，使用前请与测试测线核对数据来源。",
+      "url": "https://nsidc.org/data/nsidc-0756/versions/4",
+      "paper": null
+    },
+    {
+      "group": "d",
+      "title": "Active subglacial lake inventory",
+      "org": "NSIDC  ·  ICESat altimetry",
+      "en": "Lake boundaries and volume changes inferred from surface elevation changes. These are indirect observations.",
+      "cn": "由表面高程变化推断的冰下湖边界和体积变化，属于间接观测。",
+      "url": "https://nsidc.org/data/nsidc-0523/versions/1",
+      "paper": null
+    },
+    {
+      "group": "d",
+      "title": "Gamburtsev Province radar survey",
+      "org": "British Antarctic Survey  ·  AGAP",
+      "en": "Airborne sounding from East Antarctica, 2007–2009. Radar profiles provide evidence for basal interpretation.",
+      "cn": "2007–2009 年东南极甘布尔采夫地区航空冰雷达测深资料，供冰底环境判读。",
+      "url": "https://data.bas.ac.uk/full-record.php?id=GB%2FNERC%2FBAS%2FPDC%2F01311",
+      "paper": null
+    },
+    {
+      "group": "d",
+      "title": "Global subglacial lake inventory",
+      "org": "University of Sheffield  ·  Global",
+      "en": "A compiled lake database with separate regional tables. Use the Antarctica subset for regional comparisons.",
+      "cn": "按区域整理的全球冰下湖汇编，南极研究请选南极子集。",
+      "url": "https://doi.org/10.15131/shef.data.18094037.v1",
+      "paper": null
+    },
+    {
+      "group": "m",
+      "title": "MCoRDS depth sounder profiles",
+      "org": "NSIDC  ·  IRMCR1B v2",
+      "en": "Geolocated airborne echo strength profiles. Select the survey and processing level before training.",
+      "cn": "航空测深雷达回波强度剖面，训练前请选定测区和处理级别。",
+      "url": "https://nsidc.org/data/irmcr1b/versions/2",
+      "paper": null
+    },
+    {
+      "group": "m",
+      "title": "Open Polar Radar archive",
+      "org": "CReSIS  ·  Multiple instruments",
+      "en": "Radar depth sounder, snow and accumulation archives. See the host’s current access instructions.",
+      "cn": "包含测深、积雪及积累雷达资料，访问方式以托管方说明为准。",
+      "url": "https://data.cresis.ku.edu/",
+      "paper": null
+    },
+    {
+      "group": "a",
+      "title": "SnACC DML radar lines",
+      "org": "AWI · PANGAEA",
+      "en": "Airborne ultra-wideband profiles from the 2023/24 survey on the western Dronning Maud Land plateau.",
+      "cn": "毛德皇后地西部高原 2023/24 航季的超宽带机载雷达剖面。",
+      "url": "https://doi.pangaea.de/10.1594/PANGAEA.981128",
+      "paper": 70,
+      "added": "2026-12-22",
+      "short": "profiles"
+    },
+    {
+      "group": "a",
+      "title": "SnACC DML horizons",
+      "org": "AWI · PANGAEA",
+      "en": "Travel times for five dated horizons and the associated surface mass balance estimates.",
+      "cn": "五条定年反射层的走时与相应表面物质平衡估计。",
+      "url": "https://doi.pangaea.de/10.1594/PANGAEA.983767",
+      "paper": 70,
+      "added": "2026-12-22",
+      "short": "horizons"
+    },
+    {
+      "group": "b",
+      "title": "EDML horizon chronology",
+      "org": "AWI · PANGAEA",
+      "en": "Horizon positions, ages and uncertainties across western Dronning Maud Land.",
+      "cn": "毛德皇后地西部多条冰内反射层的位置、年龄及不确定性。",
+      "url": "https://doi.pangaea.de/10.1594/PANGAEA.973266",
+      "paper": 73,
+      "added": "2026-12-22"
+    },
+    {
+      "group": "b",
+      "title": "Wilkes Basin isochrones",
+      "org": "Zenodo",
+      "en": "Nine internal horizons used to constrain ice-sheet simulations.",
+      "cn": "用于约束冰盖模拟的威尔克斯冰下盆地九条等时层。",
+      "url": "https://doi.org/10.5281/zenodo.17348093",
+      "paper": 74,
+      "added": "2026-12-22",
+      "short": "Wilkes"
+    },
+    {
+      "group": "b",
+      "title": "Dronning Maud Land isochrones",
+      "org": "Zenodo",
+      "en": "Seven horizons used for comparison with ice-sheet model output.",
+      "cn": "用于与冰盖模拟结果比较的毛德皇后地七条等时层。",
+      "url": "https://doi.org/10.5281/zenodo.17348975",
+      "paper": 74,
+      "added": "2026-12-22",
+      "short": "DML"
+    },
+    {
+      "group": "c",
+      "title": "Dome C bed ensemble",
+      "org": "Norwegian Polar Institute",
+      "en": "Grids of bed elevation and ice thickness with alternative realizations.",
+      "cn": "冰穹 C 床面高程与冰厚网格，含多种可能的床面实现。",
+      "url": "https://doi.org/10.21334/NPOLAR.2026.D05BFE78",
+      "paper": 76,
+      "added": "2026-12-22",
+      "short": "grids"
+    },
+    {
+      "group": "c",
+      "title": "Dome C radar survey",
+      "org": "KOPRI · University of Alabama",
+      "en": "Flight-line radar observations used in the multi-campaign compilation.",
+      "cn": "用于多航次汇编的雷达测线数据。",
+      "url": "https://doi.org/10.22663/KOPRI-KPDC-00003141",
+      "paper": 76,
+      "added": "2026-12-22",
+      "short": "flights"
+    },
+    {
+      "group": "d",
+      "title": "Radar Film Archive",
+      "org": "SPRI–TUD–NSF",
+      "en": "Digitized airborne radar film for examining lake surface and lake floor reflections.",
+      "cn": "可在数字化历史雷达胶片上对照辨认湖面和湖底回波。",
+      "url": "https://www.radarfilm.studio/",
+      "paper": 78,
+      "added": "2026-12-22"
+    },
+    {
+      "group": "d",
+      "title": "Dome A basal units",
+      "org": "USAP-DC · COLDEX",
+      "en": "Interpreted thickness of basal units along East Antarctic radar profiles.",
+      "cn": "东南极雷达测线解译得到的冰底单元厚度。",
+      "url": "https://doi.org/10.15784/601912",
+      "paper": 80,
+      "added": "2026-12-22",
+      "short": "thickness"
+    },
+    {
+      "group": "d",
+      "title": "Dome A scattering fraction",
+      "org": "USAP-DC · COLDEX",
+      "en": "Fraction of the basal unit thickness exhibiting incoherent scattering in COLDEX profiles.",
+      "cn": "COLDEX 实测剖面中，非相干散射区的厚度占冰底单元总厚度的比例。",
+      "url": "https://doi.org/10.15784/601972",
+      "paper": 80,
+      "added": "2026-12-22",
+      "short": "scattering"
+    }
+  ],
+  "code": [
+    {
+      "group": "a",
+      "title": "Ice layer tracking",
+      "org": "BinaLab",
+      "en": "Training and evaluation routines for snow accumulation layer tracing. Varshney et al. identify this repository at the end of the introduction.",
+      "cn": "积雪累积层追踪的训练与评估代码。Varshney 等在论文引言末尾明确给出此项目链接。",
+      "url": "https://github.com/BinaLab/ice-layer-tracking",
+      "paper": 27
+    },
+    {
+      "group": "a",
+      "title": "GreenTrACS",
+      "org": "tatemeehan  ·  MATLAB",
+      "en": "Multi-channel radar processing for snow and firn depth, density and accumulation in Greenland.",
+      "cn": "多通道雷达处理，用于估算格陵兰积雪和粒雪的厚度、密度及积累量。",
+      "url": "https://github.com/tatemeehan/GreenTrACS_MxRadar",
+      "paper": null
+    },
+    {
+      "group": "b",
+      "title": "ARESELP",
+      "org": "xiongsiting  ·  MATLAB",
+      "en": "Trace internal layers in MCoRDS radargrams. The paper demonstrates the method in northwest Greenland.",
+      "cn": "追踪 MCoRDS 冰内层，论文研究区为格陵兰西北部。",
+      "url": "https://github.com/xiongsiting/ARESELP",
+      "paper": 4
+    },
+    {
+      "group": "b",
+      "title": "MorphoLayerTrace",
+      "org": "bayuat  ·  MATLAB",
+      "en": "Modified ARESELP routines for annotating radar horizons.",
+      "cn": "基于 ARESELP 改进的雷达层位标注工具。",
+      "url": "https://github.com/bayuat/modified-areselp",
+      "paper": 47
+    },
+    {
+      "group": "b",
+      "title": "IRHMapNet",
+      "org": "Ham-Moqadam",
+      "en": "Trace internal reflecting horizons with a model and matched radargram patches.",
+      "cn": "追踪内部反射层，可结合对应的剖面图块和掩膜。",
+      "url": "https://github.com/Ham-Moqadam/IRHMapNet",
+      "paper": 38
+    },
+    {
+      "group": "c",
+      "title": "IceAnatomy",
+      "org": "ki7077  ·  Python",
+      "en": "Dataset loading, baseline training and testing for surface and bed extraction.",
+      "cn": "提供数据加载、冰面及冰底界面提取基线训练和测试。",
+      "url": "https://github.com/ki7077/IceAnatomy",
+      "paper": 43
+    },
+    {
+      "group": "c",
+      "title": "Elevation inpainting",
+      "org": "Hecian  ·  Notebook",
+      "en": "Generative elevation inpainting for Antarctic bed topography. The repository provides a notebook with limited setup notes.",
+      "cn": "南极冰下地形生成式高程修复，仓库提供笔记本，环境说明有限。",
+      "url": "https://github.com/Hecian/GEI_2022",
+      "paper": 37
+    },
+    {
+      "group": "c",
+      "title": "STGM",
+      "org": "Heylylyl  ·  PyTorch",
+      "en": "Reconstruct Antarctic bed topography from sparse sounding observations.",
+      "cn": "利用稀疏雷达测深观测重建南极冰下地形。",
+      "url": "https://github.com/Heylylyl/STGM",
+      "paper": 59
+    },
+    {
+      "group": "c",
+      "title": "PickFormer",
+      "org": "vivian-ma97 · PyTorch",
+      "en": "Frequency–spatial picking for airborne radar. The project lists AGAP, Totten, Pine Island and Antarctic Peninsula data and provides the model definition.",
+      "cn": "基于频率与空间信息的机载雷达界面拾取。仓库提供模型定义，并列出 AGAP、托滕冰川、松岛冰川和南极半岛数据。",
+      "url": "https://github.com/vivian-ma97/PickFormer",
+      "paper": null
+    },
+    {
+      "group": "d",
+      "title": "ABC-Stacking",
+      "org": "vivian-ma97",
+      "en": "Ensemble prediction of subglacial lakes in the Gamburtsev Mountains, East Antarctica.",
+      "cn": "东南极甘布尔采夫山脉冰下湖集成学习预测。",
+      "url": "https://github.com/vivian-ma97/ABC-Stacking-for-Subglacial-Lakes",
+      "paper": 20
+    },
+    {
+      "group": "d",
+      "title": "SSIGAN",
+      "org": "vivian-ma97",
+      "en": "Anomaly scoring for basal wetness in the AGAP region. Check the authors’ use and redistribution notice before reuse.",
+      "cn": "甘布尔采夫地区冰底干湿状态异常评分。使用或再分发前请阅读作者说明。",
+      "url": "https://github.com/vivian-ma97/SSIGAN",
+      "paper": 61
+    },
+    {
+      "group": "d",
+      "title": "EisVAE",
+      "org": "Dongsh  ·  Python",
+      "en": "Cluster radar reflectance to identify lake candidates. The repository includes an AGAP-S example.",
+      "cn": "对雷达反射特征聚类以识别冰下湖候选区，附 AGAP-S 示例。",
+      "url": "https://github.com/Dongsh/EisVAE",
+      "paper": 28
+    },
+    {
+      "group": "m",
+      "title": "Open Polar Radar",
+      "org": "Open Polar Radar  ·  GitLab",
+      "en": "Polar radar processing tools and project documentation across survey types.",
+      "cn": "适用于不同测量类型的极地雷达处理工具与项目文档。",
+      "url": "https://gitlab.com/openpolarradar/opr",
+      "paper": null
+    },
+    {
+      "group": "m",
+      "title": "CReSIS Toolbox",
+      "org": "CReSIS  ·  Legacy MATLAB",
+      "en": "Legacy routines for calibrating, processing and displaying polar radar observations.",
+      "cn": "用于极地雷达标定、处理和显示的旧版工具，便于复现早期研究。",
+      "url": "https://github.com/CReSIS/OLD_cresis-toolbox",
+      "paper": null
+    },
+    {
+      "group": "c",
+      "title": "DomeC-BedElevation",
+      "org": "calvinshackleton",
+      "en": "Source scripts for the ensemble reconstruction of the ice–bed boundary near Dome C.",
+      "cn": "冰穹 C 冰底地形集合重建的配套脚本。",
+      "url": "https://github.com/calvinshackleton/DomeC-BedElevation",
+      "paper": 76,
+      "added": "2026-12-22"
+    },
+    {
+      "group": "c",
+      "title": "ICIBS",
+      "org": "ki7077",
+      "en": "Experiments with broader along-track context for boundary segmentation. See the preprint for split definitions.",
+      "cn": "扩展沿测线上下文的界面分割实验。评测划分详见预印本。",
+      "url": "https://github.com/ki7077/ICIBS",
+      "paper": 83,
+      "added": "2026-12-22"
+    }
+  ],
+  "papers": [
+    {
+      "id": 0,
+      "slug": "recurrent-bottleneck",
+      "group": "m",
+      "also": [],
+      "title": "A Convolutional Recurrent Bottleneck and Vertical Nonlocal Operations for the Weakly Supervised Semantic Segmentation of Radar Sounder Data",
+      "author": "Dal Corso",
+      "authors": [
+        "Jordy Dal Corso",
+        "Lorenzo Bruzzone"
+      ],
+      "year": 2025,
+      "source": "IEEE Transactions on Geoscience and Remote Sensing",
+      "ref": 0,
+      "topic": "Weak supervision",
+      "doi": "10.1109/tgrs.2025.3578766",
+      "url": "https://doi.org/10.1109/tgrs.2025.3578766",
+      "old": "A-Convolutional-Recurrent-Bottleneck-and-VerticalNonlocal-Operations-for-the-Weakly-SupervisedSemantic-Segmentation-of-Radar-Sounder-Data-2025.md",
+      "file": "papers/05-shared-methods/2025-recurrent-bottleneck.md",
+      "originalTitle": "A Convolutional Recurrent Bottleneck and Vertical Nonlocal Operations for the Weakly Supervised Semantic Segmentation of Radar Sounder Data"
+    },
+    {
+      "id": 1,
+      "slug": "layer-geometry",
+      "group": "b",
+      "also": [],
+      "title": "A comparison of automated approaches to extracting englacial-layer geometry from radar data across ice sheets",
+      "author": "Delf",
+      "authors": [
+        "Richard Delf",
+        "Dustin M. Schroeder",
+        "Andrew Curtis",
+        "Antonios Giannopoulos",
+        "Robert G. Bingham"
+      ],
+      "year": 2020,
+      "source": "Annals of Glaciology",
+      "ref": 0,
+      "topic": "Layer geometry",
+      "doi": "10.1017/aog.2020.42",
+      "url": "https://doi.org/10.1017/aog.2020.42",
+      "old": "A-comparison-of-automated-approaches-to-extracting-englacial-layer-geometry-from-radar-data-across-ice-sheets-2020.md",
+      "file": "papers/02-englacial-layers/2020-layer-geometry.md",
+      "originalTitle": "A comparison of automated approaches to extracting englacial layer geometry from radar data across ice sheets"
+    },
+    {
+      "id": 2,
+      "slug": "sounder-segmentation",
+      "group": "m",
+      "also": [],
+      "title": "A Deep Learning Architecture for Semantic Segmentation of Radar Sounder Data",
+      "author": "Donini",
+      "authors": [
+        "Elena Donini",
+        "Francesca Bovolo",
+        "Lorenzo Bruzzone"
+      ],
+      "year": 2022,
+      "source": "IEEE Transactions on Geoscience and Remote Sensing",
+      "ref": 0,
+      "topic": "Segmentation",
+      "doi": "10.1109/tgrs.2021.3125773",
+      "url": "https://doi.org/10.1109/tgrs.2021.3125773",
+      "old": "A-deep-learning-architecture-for-semantic-segmentation-of-radar-sounder-data-2022.md",
+      "file": "papers/05-shared-methods/2022-sounder-segmentation.md",
+      "originalTitle": "A Deep Learning Architecture for Semantic Segmentation of Radar Sounder Data"
+    },
+    {
+      "id": 3,
+      "slug": "water-bodies",
+      "group": "d",
+      "also": [],
+      "title": "A Multiscale Segment-Based Subglacial Water Body Identification Method According to Dry-Wet Transition Characteristics",
+      "author": "Wang",
+      "authors": [
+        "Dailiang Wang",
+        "Tiantian Feng",
+        "Jinyu Jia",
+        "Hui Dong",
+        "Tong Hao"
+      ],
+      "year": 2024,
+      "source": "IEEE Transactions on Geoscience and Remote Sensing",
+      "ref": 104,
+      "topic": "Water bodies",
+      "doi": "10.1109/tgrs.2024.3508801",
+      "url": "https://doi.org/10.1109/tgrs.2024.3508801",
+      "old": "A-multiscale-segment-based-subglacial-water-body-identification-method-according-to-dry-wet-transition-characteristics-2024.md",
+      "file": "papers/04-basal-environments/2024-water-bodies.md",
+      "originalTitle": "A Multiscale Segment-Based Subglacial Water Body Identification Method According to Dry-Wet Transition Characteristics"
+    },
+    {
+      "id": 4,
+      "slug": "areselp",
+      "group": "b",
+      "also": [],
+      "title": "A New Method for Automatically Tracing Englacial Layers from MCoRDS Data in NW Greenland",
+      "author": "Xiong",
+      "authors": [
+        "Siting Xiong",
+        "Jan-Peter Muller",
+        "Raquel Carretero"
+      ],
+      "year": 2018,
+      "source": "Remote Sensing",
+      "ref": 0,
+      "topic": "Layer tracing",
+      "doi": "10.3390/rs10010043",
+      "url": "https://doi.org/10.3390/rs10010043",
+      "old": "A-new-method-for-automatically-tracing-englacial-layers-from-MCoRDS-data-in-NW-Greenland-2018.md",
+      "file": "papers/02-englacial-layers/2018-areselp.md",
+      "originalTitle": "A New Method for Automatically Tracing Englacial Layers from MCoRDS Data in NW Greenland"
+    },
+    {
+      "id": 5,
+      "slug": "dry-wet-zones",
+      "group": "d",
+      "also": [],
+      "title": "A Semiautomatic Method for Predicting Subglacial Dry and Wet Zones Through Identifying Dry–Wet Transitions",
+      "author": "Lang",
+      "authors": [
+        "Shinan Lang",
+        "Mingzhu Yang",
+        "Xiangbin Cui",
+        "Lin Li",
+        "Yiheng Cai",
+        "Xiaojun Liu",
+        "Jingxue Guo",
+        "Bo Sun",
+        "Martin Siegert"
+      ],
+      "year": 2022,
+      "source": "IEEE Transactions on Geoscience and Remote Sensing",
+      "ref": 11,
+      "topic": "Bed wetness",
+      "doi": "10.1109/tgrs.2022.3225628",
+      "url": "https://doi.org/10.1109/tgrs.2022.3225628",
+      "old": "A-semiautomatic-method-for-predicting-subglacial-dry-and-wet-zones-through-identifying-dry-wet-transitions-2022.md",
+      "file": "papers/04-basal-environments/2022-dry-wet-zones.md",
+      "originalTitle": "A Semiautomatic Method for Predicting Subglacial Dry and Wet Zones Through Identifying Dry&#x2013;Wet Transitions"
+    },
+    {
+      "id": 6,
+      "slug": "weak-transfer",
+      "group": "m",
+      "also": [],
+      "title": "A Weakly Supervised Transfer Learning Approach for Radar Sounder Data Segmentation",
+      "author": "Hoyo García",
+      "authors": [
+        "Miguel Hoyo García",
+        "Elena Donini",
+        "Francesca Bovolo"
+      ],
+      "year": 2023,
+      "source": "IEEE Transactions on Geoscience and Remote Sensing",
+      "ref": 0,
+      "topic": "Transfer learning",
+      "doi": "10.1109/tgrs.2023.3252939",
+      "url": "https://doi.org/10.1109/tgrs.2023.3252939",
+      "old": "A-weakly-supervised-transfer-learning-approach-for-radar-sounder-data-segmentation-2026.md",
+      "file": "papers/05-shared-methods/2023-weak-transfer.md",
+      "originalTitle": "A Weakly Supervised Transfer Learning Approach for Radar Sounder Data Segmentation"
+    },
+    {
+      "id": 7,
+      "slug": "radar-gan",
+      "group": "m",
+      "also": [],
+      "title": "AI Radar Sensor: Creating Radar Depth Sounder Images Based on Generative Adversarial Network",
+      "author": "Rahnemoonfar",
+      "authors": [
+        "Maryam Rahnemoonfar",
+        "Jimmy Johnson",
+        "John Paden"
+      ],
+      "year": 2019,
+      "source": "Sensors",
+      "ref": 0,
+      "topic": "Simulation",
+      "doi": "10.3390/s19245479",
+      "url": "https://doi.org/10.3390/s19245479",
+      "old": "AI-radar-sensor-creating-radar-depth-sounder-images-based-on-generative-adversarial-network-2019.md",
+      "file": "papers/05-shared-methods/2019-radar-gan.md",
+      "originalTitle": "AI radar sensor creating radar depth sounder images based on generative adversarial network"
+    },
+    {
+      "id": 9,
+      "slug": "feature-fusion",
+      "group": "c",
+      "also": [],
+      "title": "Accurate prediction of ice surface and bottom boundary based on multi-scale feature fusion network",
+      "author": "Cai",
+      "authors": [
+        "Yiheng Cai",
+        "Fuxing Wan",
+        "Shaobin Hu",
+        "Shinan Lang"
+      ],
+      "year": 2022,
+      "source": "Applied Intelligence",
+      "ref": 100,
+      "topic": "Boundary detection",
+      "doi": "10.1007/s10489-022-03362-1",
+      "url": "https://doi.org/10.1007/s10489-022-03362-1",
+      "old": "Accurate-prediction-of-ice-surface-and-bottom-boundary-based-on-multiscale-feature-fusion-network-2026.md",
+      "file": "papers/03-ice-bed/2022-feature-fusion.md",
+      "originalTitle": "Accurate prediction of ice surface and bottom boundary based on multi-scale feature fusion network"
+    },
+    {
+      "id": 10,
+      "slug": "history",
+      "group": "m",
+      "also": [],
+      "title": "Advancing cryospheric studies: a historical perspective on radio-echo soundgram analysis techniques",
+      "author": "Awati",
+      "authors": [
+        "Adithya Awati",
+        "Ankush Sirvi",
+        "Charan Gowda BM",
+        "Meshank Bansal",
+        "Vindhya P Malagi",
+        "Deepshree Buchade"
+      ],
+      "year": 2025,
+      "source": "Earth Science Informatics",
+      "ref": 0,
+      "topic": "Review",
+      "doi": "10.1007/s12145-025-01996-6",
+      "url": "https://doi.org/10.1007/s12145-025-01996-6",
+      "old": "Advancing-cryospheric-studies-a-historical-perspective-on-radio-echo-soundgram-analysis-techniques-2025.md",
+      "file": "papers/05-shared-methods/2025-history.md",
+      "originalTitle": "Advancing cryospheric studies: a historical perspective on radio-echo soundgram analysis techniques"
+    },
+    {
+      "id": 11,
+      "slug": "snow-simulation",
+      "group": "a",
+      "also": [],
+      "title": "Airborne Snow Radar Data Simulation With Deep Learning and Physics-Driven Methods",
+      "author": "Yari",
+      "authors": [
+        "Masoud Yari",
+        "Oluwanisola Ibikunle",
+        "Debvrat Varshney",
+        "Tashnim Chowdhury",
+        "Argho Sarkar",
+        "John Paden",
+        "Jilu Li",
+        "Maryam Rahnemoonfar"
+      ],
+      "year": 2021,
+      "source": "IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing",
+      "ref": 0,
+      "topic": "Simulation",
+      "doi": "10.1109/jstars.2021.3126547",
+      "url": "https://doi.org/10.1109/jstars.2021.3126547",
+      "old": "Airborne-snow-radar-data-simulation-with-deep-learning-and-physics-driven-methods-2021.md",
+      "file": "papers/01-surface-firn/2021-snow-simulation.md",
+      "originalTitle": "Airborne Snow Radar Data Simulation With Deep Learning and Physics-Driven Methods"
+    },
+    {
+      "id": 12,
+      "slug": "random-walks",
+      "group": "m",
+      "also": [],
+      "title": "An Approach to Semantic Segmentation of Radar Sounder Data Based on Unsupervised Random Walks and User-Guided Label Propagation",
+      "author": "Dal Corso",
+      "authors": [
+        "Jordy Dal Corso",
+        "Lorenzo Bruzzone"
+      ],
+      "year": 2024,
+      "source": "IEEE Transactions on Geoscience and Remote Sensing",
+      "ref": 0,
+      "topic": "Representation learning",
+      "doi": "10.1109/tgrs.2024.3458188",
+      "url": "https://doi.org/10.1109/tgrs.2024.3458188",
+      "old": "An-approach-to-semantic-segmentation-of-radar-sounder-data-based-on-unsupervised-random-walks-and-user-guided-label-propagation-2024.md",
+      "file": "papers/05-shared-methods/2024-random-walks.md",
+      "originalTitle": "An Approach to Semantic Segmentation of Radar Sounder Data Based on Unsupervised Random Walks and User-Guided Label Propagation"
+    },
+    {
+      "id": 13,
+      "slug": "lake-ellsworth",
+      "group": "d",
+      "also": [],
+      "title": "An assessment of deep hot-water drilling as a means to undertake direct measurement and sampling of Antarctic subglacial lakes: experience and lessons learned from the Lake Ellsworth field season 2012/13",
+      "author": "Siegert",
+      "authors": [
+        "Martin J. Siegert",
+        "Keith Makinson",
+        "David Blake",
+        "Matt Mowlem",
+        "Neil Ross"
+      ],
+      "year": 2014,
+      "source": "Annals of Glaciology",
+      "ref": 0,
+      "topic": "Field evidence",
+      "doi": "10.3189/2014aog65a008",
+      "url": "https://doi.org/10.3189/2014aog65a008",
+      "old": "An-assessment-of-deep-hot-water-drilling-as-a-means-to-undertake-direct-measurement-and-sampling-of-Antarctic-subglacial-lakes-experience-and-lessons-learned-fr.md",
+      "file": "papers/04-basal-environments/2014-lake-ellsworth.md",
+      "originalTitle": "An assessment of deep hot-water drilling as a means to undertake direct measurement and sampling of Antarctic subglacial lakes: experience and lessons learned from the Lake Ellsworth field season 2012/13"
+    },
+    {
+      "id": 14,
+      "slug": "lake-extraction",
+      "group": "d",
+      "also": [],
+      "title": "An automatic extraction method for Antarctic subglacial lake based on radio echo sounding data",
+      "author": "Wang",
+      "authors": [
+        "D. Wang",
+        "T. Feng",
+        "T. Hao",
+        "R. Li"
+      ],
+      "year": 2021,
+      "source": "The International Archives of the Photogrammetry, Remote Sensing and Spatial Information Sciences",
+      "ref": 0,
+      "topic": "Lake detection",
+      "doi": "10.5194/isprs-archives-xliii-b3-2021-521-2021",
+      "url": "https://doi.org/10.5194/isprs-archives-xliii-b3-2021-521-2021",
+      "old": "An-automatic-extraction-method-for-antarctic-subglacial-lake-based-on-radio-echo-sounding-data-2021.md",
+      "file": "papers/04-basal-environments/2021-lake-extraction.md",
+      "originalTitle": "An automatic extraction method for antarctic subglacial lake based on radio echo sounding data"
+    },
+    {
+      "id": 15,
+      "slug": "automatic-lake-detection",
+      "group": "d",
+      "also": [],
+      "title": "An Automatic Method for Subglacial Lake Detection in Ice Sheet Radar Sounder Data",
+      "author": "Ilisei",
+      "authors": [
+        "Ana-Maria Ilisei",
+        "Mahdi Khodadadzadeh",
+        "Adamo Ferro",
+        "Lorenzo Bruzzone"
+      ],
+      "year": 2019,
+      "source": "IEEE Transactions on Geoscience and Remote Sensing",
+      "ref": 3,
+      "topic": "Lake detection",
+      "doi": "10.1109/tgrs.2018.2882911",
+      "url": "https://doi.org/10.1109/tgrs.2018.2882911",
+      "old": "An-automatic-method-for-subglacial-lake-detection-in-ice-sheet-radar-sounder-data-2019.md",
+      "file": "papers/04-basal-environments/2019-automatic-lake-detection.md",
+      "originalTitle": "An Automatic Method for Subglacial Lake Detection in Ice Sheet Radar Sounder Data"
+    },
+    {
+      "id": 16,
+      "slug": "unsupervised-features",
+      "group": "m",
+      "also": [],
+      "title": "An Enhanced Unsupervised Feature Learning Framework For Radar Sounder Signal Segmentation",
+      "author": "Ghosh",
+      "authors": [
+        "Raktim Ghosh",
+        "Francesca Bovolo"
+      ],
+      "year": 2023,
+      "source": "IGARSS 2023 - 2023 IEEE International Geoscience and Remote Sensing Symposium",
+      "ref": 0,
+      "topic": "Representation learning",
+      "doi": "10.1109/igarss52108.2023.10281869",
+      "url": "https://doi.org/10.1109/igarss52108.2023.10281869",
+      "old": "An-enhanced-unsupervised-feature-learning-framework-for-radar-sounder-signal-segmentation-2023.md",
+      "file": "papers/05-shared-methods/2023-unsupervised-features.md",
+      "originalTitle": "An Enhanced Unsupervised Feature Learning Framework For Radar Sounder Signal Segmentation"
+    },
+    {
+      "id": 17,
+      "slug": "super-resolution",
+      "group": "m",
+      "also": [],
+      "title": "An Unsupervised Deep Learning Method for the Super-Resolution of Radar Sounder Data",
+      "author": "Donini",
+      "authors": [
+        "Elena Donini",
+        "Amar Kasibovic",
+        "Miguel Hoyo Garcia",
+        "Lorenzo Bruzzone",
+        "Francesca Bovolo"
+      ],
+      "year": 2022,
+      "source": "IGARSS 2022 - 2022 IEEE International Geoscience and Remote Sensing Symposium",
+      "ref": 0,
+      "topic": "Super-resolution",
+      "doi": "10.1109/igarss46834.2022.9884343",
+      "url": "https://doi.org/10.1109/igarss46834.2022.9884343",
+      "old": "An-unsupervised-deep-learning-method-for-the-super-resolution-of-radar-sounder-data-2022.md",
+      "file": "papers/05-shared-methods/2022-super-resolution.md",
+      "originalTitle": "An Unsupervised Deep Learning Method for the Super-Resolution of Radar Sounder Data"
+    },
+    {
+      "id": 18,
+      "slug": "attention",
+      "group": "c",
+      "also": [],
+      "title": "Attention Multi-Scale Network for Automatic Layer Extraction of Ice Radar Topological Sequences",
+      "author": "Cai",
+      "authors": [
+        "Yiheng Cai",
+        "Dan Liu",
+        "Jin Xie",
+        "Jingxian Yang",
+        "Xiangbin Cui",
+        "Shinan Lang"
+      ],
+      "year": 2021,
+      "source": "Remote Sensing",
+      "ref": 114,
+      "topic": "Boundary detection",
+      "doi": "10.3390/rs13122425",
+      "url": "https://doi.org/10.3390/rs13122425",
+      "old": "Attention-multi-scale-network-for-automatic-layer-extraction-of-ice-radar-topological-sequences-2021.md",
+      "file": "papers/03-ice-bed/2021-attention.md",
+      "originalTitle": "Attention Multi-Scale Network for Automatic Layer Extraction of Ice Radar Topological Sequences"
+    },
+    {
+      "id": 19,
+      "slug": "institute-ice-stream",
+      "group": "d",
+      "also": [],
+      "title": "Automated detection and characterization of Antarctic basal units using radar sounding data: demonstration in Institute Ice Stream, West Antarctica",
+      "author": "Goldberg",
+      "authors": [
+        "Madison L. Goldberg",
+        "Dustin M. Schroeder",
+        "Davide Castelletti",
+        "Elisa Mantelli",
+        "Neil Ross",
+        "Martin J. Siegert"
+      ],
+      "year": 2020,
+      "source": "Annals of Glaciology",
+      "ref": 109,
+      "topic": "Basal units",
+      "doi": "10.1017/aog.2020.27",
+      "url": "https://doi.org/10.1017/aog.2020.27",
+      "old": "Automated-detection-and-characterization-of-antarctic-basal-units-using-radar-sounding-data-demonstration-in-Institute-Ice-Stream-West-Antarctica-2020.md",
+      "file": "papers/04-basal-environments/2020-institute-ice-stream.md",
+      "originalTitle": "Automated detection and characterization of antarctic basal units using radar sounding data demonstration in Institute Ice Stream West Antarctica"
+    },
+    {
+      "id": 20,
+      "slug": "abc-stacking",
+      "group": "d",
+      "also": [],
+      "title": "Automated Prediction of Gamburtsev Subglacial Lakes in East Antarctica With Optimized Stacking Ensemble Learning",
+      "author": "Ma",
+      "authors": [
+        "Qian Ma",
+        "Tong Hao",
+        "Tiantian Feng",
+        "Gang Qiao",
+        "Asoke K. Nandi",
+        "Chen Lv"
+      ],
+      "year": 2025,
+      "source": "IEEE Transactions on Geoscience and Remote Sensing",
+      "ref": 107,
+      "topic": "Lake detection",
+      "doi": "10.1109/tgrs.2025.3587133",
+      "url": "https://doi.org/10.1109/tgrs.2025.3587133",
+      "old": "Automated-prediction-of-gamburtsev-subglacial-lakes-in-east-antarctica-with-optimized-stacking-ensemble-learning-2025.md",
+      "file": "papers/04-basal-environments/2025-abc-stacking.md",
+      "originalTitle": "Automated Prediction of Gamburtsev Subglacial Lakes in East Antarctica With Optimized Stacking Ensemble Learning"
+    },
+    {
+      "id": 21,
+      "slug": "capsule",
+      "group": "d",
+      "also": [],
+      "title": "Automatic Classification of Ice Sheet Subsurface Targets in Radar Sounder Data based on the Capsule Network",
+      "author": "Cai",
+      "authors": [
+        "Yiheng Cai",
+        "Jie Ma",
+        "Hui Li",
+        "ShaoBin Hu"
+      ],
+      "year": 2019,
+      "source": "Proceedings of the 2019 8th International Conference on Computing and Pattern Recognition",
+      "ref": 108,
+      "topic": "Subsurface targets",
+      "doi": "10.1145/3373509.3373585",
+      "url": "https://doi.org/10.1145/3373509.3373585",
+      "old": "Automatic-Classification-of-Ice-Sheet-Subsurface-Targets-in-Radar-Sounder-Data-Based-on-the-Capsule-Network-2019.md",
+      "file": "papers/04-basal-environments/2019-capsule.md",
+      "originalTitle": "Automatic Classification of Ice Sheet Subsurface Targets in Radar Sounder Data Based on the Capsule Network"
+    },
+    {
+      "id": 22,
+      "slug": "cyclegan",
+      "group": "m",
+      "also": [],
+      "title": "Automatic Feature Highlighting in Noisy RES Data With CycleGAN",
+      "author": "Khami",
+      "authors": [
+        "Nicholas Khami",
+        "Omar Imtiaz",
+        "Akif Abidi",
+        "Akash Aedavelli",
+        "Alan Goff",
+        "Jesse R. Pisel",
+        "Michael J. Pyrcz"
+      ],
+      "year": 2021,
+      "source": "arXiv preprint",
+      "ref": 0,
+      "topic": "Denoising",
+      "doi": "10.48550/arXiv.2108.11283",
+      "url": "https://arxiv.org/abs/2108.11283",
+      "old": "Automatic-feature-highlighting-in-noisy-RES-data-with-CycleGAN-2021.md",
+      "file": "papers/05-shared-methods/2021-cyclegan.md",
+      "originalTitle": "Automatic Feature Highlighting in Noisy RES Data With CycleGAN"
+    },
+    {
+      "id": 23,
+      "slug": "resnet-basal-units",
+      "group": "d",
+      "also": [],
+      "title": "Automatic Identification of Basal Units in Ice Sheets Based on ResNet and Weight Control",
+      "author": "Lang",
+      "authors": [
+        "Shinan Lang",
+        "Changli Liu",
+        "Xiangbin Cui",
+        "Lin Li",
+        "Bo Sun",
+        "Martin Siegert"
+      ],
+      "year": 2025,
+      "source": "IEEE Transactions on Geoscience and Remote Sensing",
+      "ref": 110,
+      "topic": "Basal units",
+      "doi": "10.1109/tgrs.2025.3543487",
+      "url": "https://doi.org/10.1109/tgrs.2025.3543487",
+      "old": "Automatic-identification-of-basal-units-in-ice-sheets-based-on-ResNet-and-weight-control-2025.md",
+      "file": "papers/04-basal-environments/2025-resnet-basal-units.md",
+      "originalTitle": "Automatic Identification of Basal Units in Ice Sheets Based on ResNet and Weight Control"
+    },
+    {
+      "id": 24,
+      "slug": "ice-shelves",
+      "group": "m",
+      "also": [],
+      "title": "Automatic Segmentation of Ice Shelves with Deep Learning",
+      "author": "Hoyo García",
+      "authors": [
+        "Miguel Hoyo García",
+        "Elena Donini",
+        "Francesca Bovolo"
+      ],
+      "year": 2021,
+      "source": "2021 IEEE International Geoscience and Remote Sensing Symposium IGARSS",
+      "ref": 0,
+      "topic": "Segmentation",
+      "doi": "10.1109/igarss47720.2021.9553610",
+      "url": "https://doi.org/10.1109/igarss47720.2021.9553610",
+      "old": "Automatic-segmentation-of-ice-shelves-with-deep-learning-2021.md",
+      "file": "papers/05-shared-methods/2021-ice-shelves.md",
+      "originalTitle": "Automatic segmentation of ice shelves with deep learning"
+    },
+    {
+      "id": 25,
+      "slug": "ice-and-bedrock",
+      "group": "c",
+      "also": [
+        "b"
+      ],
+      "title": "Automatically classifying and extracting ice layers and bedrock interfaces from ice-penetrating radar data",
+      "author": "Zhu",
+      "authors": [
+        "Aobo Zhu",
+        "Wenke Zhao",
+        "Bangbing Wang",
+        "Xiangbin Cui"
+      ],
+      "year": 2026,
+      "source": "Journal of Applied Geophysics",
+      "ref": 99,
+      "topic": "Joint mapping",
+      "doi": "10.1016/j.jappgeo.2026.106237",
+      "url": "https://doi.org/10.1016/j.jappgeo.2026.106237",
+      "old": "Automatically-classifying-and-extracting-ice-layers-and-bedrock-interfaces-from-ice-penetrating-radar-data-2026.md",
+      "file": "papers/03-ice-bed/2026-ice-and-bedrock.md",
+      "originalTitle": "Automatically classifying and extracting ice layers and bedrock interfaces from ice-penetrating radar data"
+    },
+    {
+      "id": 26,
+      "slug": "cannysegnet",
+      "group": "a",
+      "also": [],
+      "title": "CannySegNet: Canny-Guided Deep Learning for Firn Layer Extraction and Thickness Estimation in Airborne Snow Radar Echograms",
+      "author": "Zhou",
+      "authors": [
+        "Hanqiang Zhou",
+        "Yang Zhou",
+        "Xiaofei Hu",
+        "Jiali Tian"
+      ],
+      "year": 2026,
+      "source": "IEEE Transactions on Geoscience and Remote Sensing",
+      "ref": 12,
+      "topic": "Firn thickness",
+      "doi": "10.1109/tgrs.2026.3709221",
+      "url": "https://doi.org/10.1109/tgrs.2026.3709221",
+      "old": "CannySegNet-Canny-guided-deep-learning-for-firn-layer-extraction-and-thickness-estimation-in-airborne-snow-radar-echograms-2026.md",
+      "file": "papers/01-surface-firn/2026-cannysegnet.md",
+      "originalTitle": "CannySegNet: Canny-Guided Deep Learning for Firn Layer Extraction and Thickness Estimation in Airborne Snow Radar Echograms"
+    },
+    {
+      "id": 27,
+      "slug": "snow-accumulation",
+      "group": "a",
+      "also": [],
+      "title": "Deep Learning on Airborne Radar Echograms for Tracing Snow Accumulation Layers of the Greenland Ice Sheet",
+      "author": "Varshney",
+      "authors": [
+        "Debvrat Varshney",
+        "Maryam Rahnemoonfar",
+        "Masoud Yari",
+        "John Paden",
+        "Oluwanisola Ibikunle",
+        "Jilu Li"
+      ],
+      "year": 2021,
+      "source": "Remote Sensing",
+      "ref": 0,
+      "topic": "Accumulation",
+      "doi": "10.3390/rs13142707",
+      "url": "https://doi.org/10.3390/rs13142707",
+      "old": "Deep-Learning-on-Airborne-Radar-Echograms-for-Tracing-Snow-Accumulation-Layers-of-the-Greenland-Ice-Sheet-2021.md",
+      "file": "papers/01-surface-firn/2021-snow-accumulation.md",
+      "originalTitle": "Deep Learning on Airborne Radar Echograms for Tracing Snow Accumulation Layers of the Greenland Ice Sheet"
+    },
+    {
+      "id": 28,
+      "slug": "eisvae",
+      "group": "d",
+      "also": [],
+      "title": "Deep clustering in subglacial radar reflectance reveals subglacial lakes",
+      "author": "Dong",
+      "authors": [
+        "Sheng Dong",
+        "Lei Fu",
+        "Xueyuan Tang",
+        "Zefeng Li",
+        "Xiaofei Chen"
+      ],
+      "year": 2024,
+      "source": "The Cryosphere",
+      "ref": 106,
+      "topic": "Lake detection",
+      "doi": "10.5194/tc-18-1241-2024",
+      "url": "https://doi.org/10.5194/tc-18-1241-2024",
+      "old": "Deep-clustering-in-subglacial-radar-reflectance-reveals-subglacial-lakes-2024.md",
+      "file": "papers/04-basal-environments/2024-eisvae.md",
+      "originalTitle": "Deep clustering in subglacial radar reflectance reveals subglacial lakes"
+    },
+    {
+      "id": 29,
+      "slug": "wavelets",
+      "group": "c",
+      "also": [],
+      "title": "Deep Hybrid Wavelet Network for Ice Boundary Detection in Radar Imagery",
+      "author": "Kamangir",
+      "authors": [
+        "Hamid Kamangir",
+        "Maryam Rahnemoonfar",
+        "Dugan Dobbs",
+        "John Paden",
+        "Geoffrey Fox"
+      ],
+      "year": 2018,
+      "source": "IGARSS 2018 - 2018 IEEE International Geoscience and Remote Sensing Symposium",
+      "ref": 96,
+      "topic": "Boundary detection",
+      "doi": "10.1109/igarss.2018.8518617",
+      "url": "https://doi.org/10.1109/igarss.2018.8518617",
+      "old": "Deep-hybrid-wavelet-network-for-ice-boundary-detection-in-radar-imagery-2018.md",
+      "file": "papers/03-ice-bed/2018-wavelets.md",
+      "originalTitle": "Deep hybrid wavelet network for ice boundary detection in radar imagery"
+    },
+    {
+      "id": 30,
+      "slug": "tracking-thickness",
+      "group": "b",
+      "also": [],
+      "title": "Deep Ice Layer Tracking and Thickness Estimation using Fully Convolutional Networks",
+      "author": "Varshney",
+      "authors": [
+        "Debvrat Varshney",
+        "Maryam Rahnemoonfar",
+        "Masoud Yari",
+        "John Paden"
+      ],
+      "year": 2020,
+      "source": "2020 IEEE International Conference on Big Data (Big Data)",
+      "ref": 92,
+      "topic": "Layer thickness",
+      "doi": "10.1109/bigdata50022.2020.9378070",
+      "url": "https://doi.org/10.1109/bigdata50022.2020.9378070",
+      "old": "Deep-ice-layer-tracking-and-thickness-estimation-using-fully-convolutional-networks-2020.md",
+      "file": "papers/02-englacial-layers/2020-tracking-thickness.md",
+      "originalTitle": "Deep Ice Layer Tracking and Thickness Estimation using Fully Convolutional Networks"
+    },
+    {
+      "id": 31,
+      "slug": "multiscale-layers",
+      "group": "b",
+      "also": [
+        "a"
+      ],
+      "title": "Deep multi-scale learning for automatic tracking of internal layers of ice in radar data",
+      "author": "Rahnemoonfar",
+      "authors": [
+        "Maryam Rahnemoonfar",
+        "Masoud Yari",
+        "John Paden",
+        "Lora Koenig",
+        "Oluwanisola Ibikunle"
+      ],
+      "year": 2021,
+      "source": "Journal of Glaciology",
+      "ref": 86,
+      "topic": "Layer tracing",
+      "doi": "10.1017/jog.2020.80",
+      "url": "https://doi.org/10.1017/jog.2020.80",
+      "old": "Deep-multi-scale-learning-for-automatic-tracking-of-internal-layers-of-ice-in-radar-data-2020.md",
+      "file": "papers/02-englacial-layers/2021-multiscale-layers.md",
+      "originalTitle": "Deep multi-scale learning for automatic tracking of internal layers of ice in radar data"
+    },
+    {
+      "id": 32,
+      "slug": "tiered-segmentation",
+      "group": "b",
+      "also": [],
+      "title": "Deep Tiered Image Segmentation for Detecting Internal Ice Layers in Radar Imagery",
+      "author": "Wang",
+      "authors": [
+        "Yuchen Wang",
+        "Mingze Xu",
+        "John D. Paden",
+        "Lora S. Koenig",
+        "Geoffrey C. Fox",
+        "David J. Crandall"
+      ],
+      "year": 2021,
+      "source": "2021 IEEE International Conference on Multimedia and Expo (ICME)",
+      "ref": 93,
+      "topic": "Layer tracing",
+      "doi": "10.1109/icme51207.2021.9428365",
+      "url": "https://doi.org/10.1109/icme51207.2021.9428365",
+      "old": "Deep-tiered-image-segmentation-for-detecting-internal-ice-layers-in-radar-imagery-2021.md",
+      "file": "papers/02-englacial-layers/2021-tiered-segmentation.md",
+      "originalTitle": "Deep tiered image segmentation for detecting internal ice layers in radar imagery"
+    },
+    {
+      "id": 33,
+      "slug": "echovit",
+      "group": "a",
+      "also": [
+        "m"
+      ],
+      "title": "EchoViT: Vision Transformers Using Fast-And-Slow Time Embeddings",
+      "author": "Ibikunle",
+      "authors": [
+        "Oluwanisola Ibikunle",
+        "Debvrat Varshney",
+        "Jilu Li",
+        "Maryam Rahnemoonfar",
+        "John Paden"
+      ],
+      "year": 2023,
+      "source": "IGARSS 2023 - 2023 IEEE International Geoscience and Remote Sensing Symposium",
+      "ref": 72,
+      "topic": "Transformers",
+      "doi": "10.1109/igarss52108.2023.10281822",
+      "url": "https://doi.org/10.1109/igarss52108.2023.10281822",
+      "old": "ECHOVIT-vision-transformers-using-fast-and-slow-time-embeddings-2023.md",
+      "file": "papers/01-surface-firn/2023-echovit.md",
+      "originalTitle": "ECHOVIT: Vision Transformers Using Fast-And-Slow Time Embeddings"
+    },
+    {
+      "id": 34,
+      "slug": "efficient-segmentation",
+      "group": "m",
+      "also": [],
+      "title": "Efficient semantic segmentation of radar sounder data",
+      "author": "Yebasse",
+      "authors": [
+        "Milkisa Tesfaye Yebasse",
+        "Lorenzo Bruzzone"
+      ],
+      "year": 2024,
+      "source": "Artificial Intelligence and Image and Signal Processing for Remote Sensing XXX",
+      "ref": 0,
+      "topic": "Segmentation",
+      "doi": "10.1117/12.3031783",
+      "url": "https://doi.org/10.1117/12.3031783",
+      "old": "Efficient-semantic-segmentation-of-radar-sounder-data-2024.md",
+      "file": "papers/05-shared-methods/2024-efficient-segmentation.md",
+      "originalTitle": "Efficient semantic segmentation of radar sounder data"
+    },
+    {
+      "id": 35,
+      "slug": "eisnet",
+      "group": "c",
+      "also": [
+        "b"
+      ],
+      "title": "EisNet: Extracting Bedrock and Internal Layers From Radiostratigraphy of Ice Sheets With Machine Learning",
+      "author": "Dong",
+      "authors": [
+        "Sheng Dong",
+        "Xueyuan Tang",
+        "Jingxue Guo",
+        "Lei Fu",
+        "Xiaofei Chen",
+        "Bo Sun"
+      ],
+      "year": 2022,
+      "source": "IEEE Transactions on Geoscience and Remote Sensing",
+      "ref": 98,
+      "topic": "Joint mapping",
+      "doi": "10.1109/tgrs.2021.3136648",
+      "url": "https://doi.org/10.1109/tgrs.2021.3136648",
+      "old": "EisNet-extracting-bedrock-and-internal-layers-from-radiostratigraphy-of-ice-sheets-with-machine-learning-2022.md",
+      "file": "papers/03-ice-bed/2022-eisnet.md",
+      "originalTitle": "EisNet: Extracting Bedrock and Internal Layers From Radiostratigraphy of Ice Sheets With Machine Learning"
+    },
+    {
+      "id": 36,
+      "slug": "end-to-end",
+      "group": "d",
+      "also": [
+        "b"
+      ],
+      "title": "End-to-End Classification Network for Ice Sheet Subsurface Targets in Radar Imagery",
+      "author": "Cai",
+      "authors": [
+        "Yiheng Cai",
+        "Shaobin Hu",
+        "Shinan Lang",
+        "Yajun Guo",
+        "Jiaqi Liu"
+      ],
+      "year": 2020,
+      "source": "Applied Sciences",
+      "ref": 84,
+      "topic": "Subsurface targets",
+      "doi": "10.3390/app10072501",
+      "url": "https://doi.org/10.3390/app10072501",
+      "old": "End-to-end-classification-network-for-ice-sheet-subsurface-targets-in-radar-imagery-2020.md",
+      "file": "papers/04-basal-environments/2020-end-to-end.md",
+      "originalTitle": "End-to-End Classification Network for Ice Sheet Subsurface Targets in Radar Imagery"
+    },
+    {
+      "id": 37,
+      "slug": "elevation-inpainting",
+      "group": "c",
+      "also": [],
+      "title": "Generative Elevation Inpainting: An Efficient Completion Method for Generating High-Resolution Antarctic Bed Topography",
+      "author": "Cai",
+      "authors": [
+        "Yiheng Cai",
+        "Zijun Yao",
+        "Shinan Lang",
+        "Xiangbin Cui",
+        "Fuxing Wan",
+        "Yanliang He"
+      ],
+      "year": 2023,
+      "source": "IEEE Transactions on Geoscience and Remote Sensing",
+      "ref": 14,
+      "topic": "Topography",
+      "doi": "10.1109/tgrs.2023.3303231",
+      "url": "https://doi.org/10.1109/tgrs.2023.3303231",
+      "old": "Generative-elevation-inpainting-an-efficient-completion-method-for-generating-high-resolution-antarctic-bed-topography-2023.md",
+      "file": "papers/03-ice-bed/2023-elevation-inpainting.md",
+      "originalTitle": "Generative Elevation Inpainting: An Efficient Completion Method for Generating High-Resolution Antarctic Bed Topography"
+    },
+    {
+      "id": 38,
+      "slug": "irhmapnet",
+      "group": "b",
+      "also": [
+        "m"
+      ],
+      "title": "Going Deeper With Deep Learning: Automatically Tracing Internal Reflection Horizons in Ice Sheets—Methodology and Benchmark Data Set",
+      "author": "Moqadam",
+      "authors": [
+        "Hameed Moqadam",
+        "Daniel Steinhage",
+        "Adalbert Wilhelm",
+        "Olaf Eisen"
+      ],
+      "year": 2025,
+      "source": "Journal of Geophysical Research: Machine Learning and Computation",
+      "ref": 89,
+      "topic": "Horizon tracing",
+      "doi": "10.1029/2024jh000493",
+      "url": "https://doi.org/10.1029/2024jh000493",
+      "old": "Going-deeper-with-deep-learning-automatically-tracing-internal-reflection-horizons-in-ice-sheets-methodology-and-benchmark-data-set-2025.md",
+      "file": "papers/02-englacial-layers/2025-irhmapnet.md",
+      "originalTitle": "Going Deeper With Deep Learning: Automatically Tracing Internal Reflection Horizons in Ice Sheets—Methodology and Benchmark Data Set"
+    },
+    {
+      "id": 39,
+      "slug": "bed-mapping-review",
+      "group": "c",
+      "also": [],
+      "title": "Harnessing machine learning to improve ice sheet bed mapping",
+      "author": "Palmer",
+      "authors": [
+        "Steven Palmer",
+        "Charlie Kirkwood"
+      ],
+      "year": 2026,
+      "source": "Philosophical Transactions of the Royal Society A: Mathematical, Physical and Engineering Sciences",
+      "ref": 95,
+      "topic": "Review",
+      "doi": "10.1098/rsta.2024.0539",
+      "url": "https://doi.org/10.1098/rsta.2024.0539",
+      "old": "Harnessing-machine-learning-to-improve-ice-sheet-bed-mapping-2025.md",
+      "file": "papers/03-ice-bed/2026-bed-mapping-review.md",
+      "originalTitle": "Harnessing machine learning to improve ice sheet bed mapping"
+    },
+    {
+      "id": 40,
+      "slug": "hierarchical-learning",
+      "group": "m",
+      "also": [],
+      "title": "Hierarchical Learning for the Unsupervised Segmentation of Radar Sounder Data Acquired on the Cryosphere",
+      "author": "Donini",
+      "authors": [
+        "Elena Donini",
+        "Francesca Bovolo"
+      ],
+      "year": 2024,
+      "source": "IGARSS 2024 - 2024 IEEE International Geoscience and Remote Sensing Symposium",
+      "ref": 0,
+      "topic": "Representation learning",
+      "doi": "10.1109/igarss53475.2024.10642331",
+      "url": "https://doi.org/10.1109/igarss53475.2024.10642331",
+      "old": "Hierarchical-Learning-for-the-Unsupervised-Segmentation-of-Radar-Sounder-Data-Acquired-on-the-Cryosphere-2024.md",
+      "file": "papers/05-shared-methods/2024-hierarchical-learning.md",
+      "originalTitle": "Hierarchical Learning for the Unsupervised Segmentation of Radar Sounder Data Acquired on the Cryosphere"
+    },
+    {
+      "id": 41,
+      "slug": "crevasse-rcnn",
+      "group": "a",
+      "also": [],
+      "title": "Ice Crevasse Detection with Ground Penetrating Radar using Faster R-CNN",
+      "author": "Liu",
+      "authors": [
+        "Yan Liu",
+        "Haoming Li",
+        "Mingzhe Huang",
+        "Deyuan Chen",
+        "Bo Zhao"
+      ],
+      "year": 2020,
+      "source": "2020 15th IEEE International Conference on Signal Processing (ICSP)",
+      "ref": 79,
+      "topic": "Crevasses",
+      "doi": "10.1109/icsp48669.2020.9321072",
+      "url": "https://doi.org/10.1109/icsp48669.2020.9321072",
+      "old": "Ice-Crevasse-Detection-with-Ground-Penetrating-Radar-using-Faster-R-CNN-2020.md",
+      "file": "papers/01-surface-firn/2020-crevasse-rcnn.md",
+      "originalTitle": "Ice Crevasse Detection with Ground Penetrating Radar using Faster R-CNN"
+    },
+    {
+      "id": 42,
+      "slug": "thickness-crf",
+      "group": "c",
+      "also": [],
+      "title": "Ice Thickness From Deep Learning and Conditional Random Fields: Application to Ice-Penetrating Radar Data With Radiometric Validation",
+      "author": "Liu-Schiaffini",
+      "authors": [
+        "Miguel Liu-Schiaffini",
+        "Gregory Ng",
+        "Cyril Grima",
+        "Duncan Young"
+      ],
+      "year": 2022,
+      "source": "IEEE Transactions on Geoscience and Remote Sensing",
+      "ref": 97,
+      "topic": "Ice thickness",
+      "doi": "10.1109/tgrs.2022.3214147",
+      "url": "https://doi.org/10.1109/tgrs.2022.3214147",
+      "old": "Ice-Thickness-From-Deep-Learning-and-Conditional-Random-Fields-Application-to-Ice-Penetrating-Radar-Data-With-Radiometric-Validation-2022.md",
+      "file": "papers/03-ice-bed/2022-thickness-crf.md",
+      "originalTitle": "Ice Thickness From Deep Learning and Conditional Random Fields: Application to Ice-Penetrating Radar Data With Radiometric Validation"
+    },
+    {
+      "id": 43,
+      "slug": "iceanatomy",
+      "group": "c",
+      "also": [
+        "m"
+      ],
+      "title": "IceAnatomy: a benchmark dataset and methodology for automatic ice boundary extraction from radio-echo sounding data",
+      "author": "Dreier",
+      "authors": [
+        "Marcel Dreier",
+        "Moritz Koch",
+        "Nora Gourmelon",
+        "Norbert Blindow",
+        "Daniel Steinhage",
+        "Fei Wu",
+        "Thorsten Seehaus",
+        "Matthias Braun",
+        "Andreas Maier",
+        "Vincent Christlein"
+      ],
+      "year": 2025,
+      "source": "The Cryosphere",
+      "ref": 10,
+      "topic": "Benchmark",
+      "doi": "10.5194/tc-19-5337-2025",
+      "url": "https://doi.org/10.5194/tc-19-5337-2025",
+      "old": "IceAnatomy-a-benchmark-dataset-and-methodology-for-automatic-ice-boundary-extraction-from-radio-echo-sounding-data-2025.md",
+      "file": "papers/03-ice-bed/2025-iceanatomy.md",
+      "originalTitle": "IceAnatomy a benchmark dataset and methodology for automatic ice boundary extraction from radio-echo sounding data"
+    },
+    {
+      "id": 44,
+      "slug": "physics-labels",
+      "group": "a",
+      "also": [],
+      "title": "Learning Snow Layer Thickness Through Physics Defined Labels",
+      "author": "Varshney",
+      "authors": [
+        "Debvrat Varshney",
+        "Oluwanisola Ibikunle",
+        "John Paden",
+        "Maryam Rahnemoonfar"
+      ],
+      "year": 2022,
+      "source": "IGARSS 2022 - 2022 IEEE International Geoscience and Remote Sensing Symposium",
+      "ref": 82,
+      "topic": "Snow thickness",
+      "doi": "10.1109/igarss46834.2022.9884370",
+      "url": "https://doi.org/10.1109/igarss46834.2022.9884370",
+      "old": "Learning-snow-layer-thickness-through-physics-defined-labels-2022.md",
+      "file": "papers/01-surface-firn/2022-physics-labels.md",
+      "originalTitle": "Learning snow layer thickness through physics defined labels"
+    },
+    {
+      "id": 45,
+      "slug": "physics-gnn",
+      "group": "b",
+      "also": [
+        "m"
+      ],
+      "title": "Learning Spatio-Temporal Patterns of Polar Ice Layers With Physics-Informed Graph Neural Network",
+      "author": "Liu",
+      "authors": [
+        "Zesheng Liu",
+        "Maryam Rahnemoonfar"
+      ],
+      "year": 2024,
+      "source": "arXiv preprint",
+      "ref": 88,
+      "topic": "Layer thickness",
+      "doi": "10.48550/arXiv.2406.15299",
+      "url": "https://arxiv.org/abs/2406.15299",
+      "old": "Learning-spatio-temporal-patterns-of-polar-ice-layers-with-physics-informed-graph-neural-network-2024.md",
+      "file": "papers/02-englacial-layers/2024-physics-gnn.md",
+      "originalTitle": "Learning Spatio-Temporal Patterns of Polar Ice Layers With Physics-Informed Graph Neural Network"
+    },
+    {
+      "id": 46,
+      "slug": "snowpack-inversion",
+      "group": "a",
+      "also": [],
+      "title": "Machine learning-based dual-parameter inversion for estimating snowpack liquid water content and density using common offset GPR data",
+      "author": "Akbar",
+      "authors": [
+        "Zohaib Akbar",
+        "Yuanjun Jiang",
+        "Ryan Webb",
+        "Anja Klotzsche",
+        "Yuanjia Zhu",
+        "Aftab Anwar",
+        "Muhammad Mudassar Rehman"
+      ],
+      "year": 2026,
+      "source": "Science China Earth Sciences",
+      "ref": 0,
+      "topic": "Snow properties",
+      "doi": "10.1007/s11430-025-1764-7",
+      "url": "https://doi.org/10.1007/s11430-025-1764-7",
+      "old": "Machine-learning-based-dual-parameter-inversion-for-estimating-snowpack-liquid-water-content-and-density-2026.md",
+      "file": "papers/01-surface-firn/2026-snowpack-inversion.md",
+      "originalTitle": "Machine learning-based dual-parameter inversion for estimating snowpack liquid water content and density using common offset GPR data"
+    },
+    {
+      "id": 47,
+      "slug": "morpholayertrace",
+      "group": "b",
+      "also": [],
+      "title": "MorphoLayerTrace (MLT): A Modified Automated Radio-Echo Sounding Englacial Layer-tracing Algorithm for Englacial Layer Annotation in Ice Penetrating Radar Data",
+      "author": "Tama",
+      "authors": [
+        "Bayu Adhi Tama",
+        "Sanjay Purushotham",
+        "Vandana Janeja"
+      ],
+      "year": 2025,
+      "source": "Proceedings of the 40th ACM/SIGAPP Symposium on Applied Computing",
+      "ref": 90,
+      "topic": "Annotation",
+      "doi": "10.1145/3672608.3707935",
+      "url": "https://doi.org/10.1145/3672608.3707935",
+      "old": "MorphoLayerTrace-MLT-A-Modified-Automated-Radio-Echo-Sounding-Englacial-Layer-tracing-Algorithm-for-Englacial-Layer-Annotation-in-Ice-Penetrating-Radar-Data-202.md",
+      "file": "papers/02-englacial-layers/2025-morpholayertrace.md",
+      "originalTitle": "MorphoLayerTrace (MLT): A Modified Automated Radio-Echo Sounding Englacial Layer-Tracing Algorithm for Englacial Layer Annotation in Ice Penetrating Radar Data"
+    },
+    {
+      "id": 48,
+      "slug": "temporal-transfer",
+      "group": "b",
+      "also": [],
+      "title": "Multi-Scale and Temporal Transfer Learning for Automatic Tracking of Internal Ice Layers",
+      "author": "Yari",
+      "authors": [
+        "Masoud Yari",
+        "Maryam Rahnemoonfar",
+        "John Paden"
+      ],
+      "year": 2020,
+      "source": "IGARSS 2020 - 2020 IEEE International Geoscience and Remote Sensing Symposium",
+      "ref": 87,
+      "topic": "Transfer learning",
+      "doi": "10.1109/igarss39084.2020.9323758",
+      "url": "https://doi.org/10.1109/igarss39084.2020.9323758",
+      "old": "Multi-scale-and-temporal-transfer-learning-for-automatic-tracking-of-internal-ice-layers-2020.md",
+      "file": "papers/02-englacial-layers/2020-temporal-transfer.md",
+      "originalTitle": "Multi-Scale and Temporal Transfer Learning for Automatic Tracking of Internal Ice Layers"
+    },
+    {
+      "id": 49,
+      "slug": "surface-reconstruction",
+      "group": "c",
+      "also": [],
+      "title": "Multi-task Spatiotemporal Neural Networks for Structured Surface Reconstruction",
+      "author": "Xu",
+      "authors": [
+        "Mingze Xu",
+        "Chenyou Fan",
+        "John D. Paden",
+        "Geoffrey C. Fox",
+        "David J. Crandall"
+      ],
+      "year": 2018,
+      "source": "2018 IEEE Winter Conference on Applications of Computer Vision (WACV)",
+      "ref": 101,
+      "topic": "Reconstruction",
+      "doi": "10.1109/wacv.2018.00144",
+      "url": "https://doi.org/10.1109/wacv.2018.00144",
+      "old": "Multi-task-spatiotemporal-neural-networks-for-structured-surface-reconstruction-2018.md",
+      "file": "papers/03-ice-bed/2018-surface-reconstruction.md",
+      "originalTitle": "Multi-task spatiotemporal neural networks for structured surface reconstruction"
+    },
+    {
+      "id": 50,
+      "slug": "noise-removal",
+      "group": "m",
+      "also": [],
+      "title": "Noise Removal and Feature Extraction in Airborne Radar Sounding Data of Ice Sheets",
+      "author": "Tang",
+      "authors": [
+        "Xueyuan Tang",
+        "Sheng Dong",
+        "Kun Luo",
+        "Jingxue Guo",
+        "Lin Li",
+        "Bo Sun"
+      ],
+      "year": 2022,
+      "source": "Remote Sensing",
+      "ref": 76,
+      "topic": "Denoising",
+      "doi": "10.3390/rs14020399",
+      "url": "https://doi.org/10.3390/rs14020399",
+      "old": "Noise-removal-and-feature-extraction-in-airborne-radar-sounding-data-of-ice-sheets-2022.md",
+      "file": "papers/05-shared-methods/2022-noise-removal.md",
+      "originalTitle": "Noise Removal and Feature Extraction in Airborne Radar Sounding Data of Ice Sheets"
+    },
+    {
+      "id": 51,
+      "slug": "sequences",
+      "group": "m",
+      "also": [],
+      "title": "Radargrams as Sequences: A Method for The Semantic Segmentation of Radar Sounder Data",
+      "author": "Dal Corso",
+      "authors": [
+        "Jordy Dal Corso",
+        "Lorenzo Bruzzone"
+      ],
+      "year": 2024,
+      "source": "IGARSS 2024 - 2024 IEEE International Geoscience and Remote Sensing Symposium",
+      "ref": 73,
+      "topic": "Segmentation",
+      "doi": "10.1109/igarss53475.2024.10641860",
+      "url": "https://doi.org/10.1109/igarss53475.2024.10641860",
+      "old": "Radargrams-as-Sequences-A-Method-for-the-Semantic-Segmentation-of-Radar-Sounder-Data-2024.md",
+      "file": "papers/05-shared-methods/2024-sequences.md",
+      "originalTitle": "Radargrams as Sequences: A Method for The Semantic Segmentation of Radar Sounder Data"
+    },
+    {
+      "id": 52,
+      "slug": "graph-accumulation",
+      "group": "a",
+      "also": [],
+      "title": "Recurrent Graph Convolutional Networks for Spatiotemporal Prediction of Snow Accumulation Using Airborne Radar",
+      "author": "Zalatan",
+      "authors": [
+        "Benjamin Zalatan",
+        "Maryam Rahnemoonfar"
+      ],
+      "year": 2023,
+      "source": "2023 IEEE Radar Conference (RadarConf23)",
+      "ref": 81,
+      "topic": "Accumulation",
+      "doi": "10.1109/radarconf2351548.2023.10149562",
+      "url": "https://doi.org/10.1109/radarconf2351548.2023.10149562",
+      "old": "Recurrent-graph-convolutional-networks-for-spatiotemporal-prediction-of-snow-accumulation-using-airborne-radar-2023.md",
+      "file": "papers/01-surface-firn/2023-graph-accumulation.md",
+      "originalTitle": "Recurrent Graph Convolutional Networks for Spatiotemporal Prediction of Snow Accumulation Using Airborne Radar"
+    },
+    {
+      "id": 53,
+      "slug": "regression",
+      "group": "b",
+      "also": [],
+      "title": "Regression Networks for Calculating Englacial Layer Thickness",
+      "author": "Varshney",
+      "authors": [
+        "Debvrat Varshney",
+        "Maryam Rahnemoonfar",
+        "Masoud Yari",
+        "John Paden"
+      ],
+      "year": 2021,
+      "source": "2021 IEEE International Geoscience and Remote Sensing Symposium IGARSS",
+      "ref": 94,
+      "topic": "Layer thickness",
+      "doi": "10.1109/igarss47720.2021.9553596",
+      "url": "https://doi.org/10.1109/igarss47720.2021.9553596",
+      "old": "Regression-networks-for-calculating-englacial-layer-thickness-2021.md",
+      "file": "papers/02-englacial-layers/2021-regression.md",
+      "originalTitle": "Regression networks for calculating englacial layer thickness"
+    },
+    {
+      "id": 54,
+      "slug": "feature-tracing-review",
+      "group": "m",
+      "also": [],
+      "title": "Review article: Feature tracing in radio-echo sounding products of terrestrial ice sheets and planetary bodies",
+      "author": "Moqadam",
+      "authors": [
+        "Hameed Moqadam",
+        "Olaf Eisen"
+      ],
+      "year": 2025,
+      "source": "The Cryosphere",
+      "ref": 74,
+      "topic": "Review",
+      "doi": "10.5194/tc-19-2159-2025",
+      "url": "https://doi.org/10.5194/tc-19-2159-2025",
+      "old": "Review-article-feature-tracing-in-radio-echo-sounding-products-of-terrestrial-ice-sheets-and-planetary-bodies-2025.md",
+      "file": "papers/05-shared-methods/2025-feature-tracing-review.md",
+      "originalTitle": "Review article feature tracing in radio-echo sounding products of terrestrial ice sheets and planetary bodies"
+    },
+    {
+      "id": 55,
+      "slug": "st-solov2",
+      "group": "a",
+      "also": [],
+      "title": "ST-SOLOv2: Tracing Depth Hoar Layers in Antarctic Ice Sheet From Airborne Radar Echograms With Deep Learning",
+      "author": "Peng",
+      "authors": [
+        "Chuyue Peng",
+        "Lei Zheng",
+        "Qi Liang",
+        "Teng Li",
+        "Jiake Wu",
+        "Xiao Cheng"
+      ],
+      "year": 2024,
+      "source": "IEEE Transactions on Geoscience and Remote Sensing",
+      "ref": 13,
+      "topic": "Depth hoar",
+      "doi": "10.1109/tgrs.2024.3480698",
+      "url": "https://doi.org/10.1109/tgrs.2024.3480698",
+      "old": "ST-SOLOv2-tracing-depth-hoar-layers-in-Antarctic-ice-sheet-from-airborne-radar-echograms-with-deep-learning-2024.md",
+      "file": "papers/01-surface-firn/2024-st-solov2.md",
+      "originalTitle": "ST-SOLOv2: Tracing Depth Hoar Layers in Antarctic Ice Sheet From Airborne Radar Echograms With Deep Learning"
+    },
+    {
+      "id": 56,
+      "slug": "scribble",
+      "group": "m",
+      "also": [],
+      "title": "Semi-Supervised Semantic Segmentation of Radar Sounder Data With Scribble Annotations",
+      "author": "Yebasse",
+      "authors": [
+        "Milkisa T. Yebasse",
+        "Lorenzo Bruzzone"
+      ],
+      "year": 2026,
+      "source": "IEEE Geoscience and Remote Sensing Letters",
+      "ref": 0,
+      "topic": "Sparse labels",
+      "doi": "10.1109/lgrs.2025.3646000",
+      "url": "https://doi.org/10.1109/lgrs.2025.3646000",
+      "old": "Semi-Supervised-Semantic-Segmentation-of-Radar-Sounder-Data-With-Scribble-Annotations-2026.md",
+      "file": "papers/05-shared-methods/2026-scribble.md",
+      "originalTitle": "Semi-Supervised Semantic Segmentation of Radar Sounder Data With Scribble Annotations"
+    },
+    {
+      "id": 57,
+      "slug": "siam-gabor",
+      "group": "a",
+      "also": [],
+      "title": "Siam-Gabor-ResNet Used for Crevasse Detection With Ground-Penetrating Radar Data",
+      "author": "Chen",
+      "authors": [
+        "Deyuan Chen",
+        "Min Wang",
+        "Wei Wu",
+        "Dezheng Ji",
+        "Bo Zhao",
+        "Xiaojun Liu",
+        "Xiangbin Cui",
+        "Yan Liu"
+      ],
+      "year": 2025,
+      "source": "IEEE Transactions on Geoscience and Remote Sensing",
+      "ref": 80,
+      "topic": "Crevasses",
+      "doi": "10.1109/tgrs.2025.3575735",
+      "url": "https://doi.org/10.1109/tgrs.2025.3575735",
+      "old": "Siam-Gabor-ResNet-used for-crevasse-detection-with-ground-penetrating-radar-data - 2025.md",
+      "file": "papers/01-surface-firn/2025-siam-gabor.md",
+      "originalTitle": "Siam-Gabor-ResNet used for crevasse detection with ground-penetrating radar data"
+    },
+    {
+      "id": 59,
+      "slug": "stgm",
+      "group": "c",
+      "also": [],
+      "title": "Siamese topographic generation model: A deep learning model for generating Antarctic subglacial topography with fine details",
+      "author": "Cai",
+      "authors": [
+        "Yiheng Cai",
+        "Yanliang He",
+        "Shinan Lang",
+        "Xiangbin Cui",
+        "Xiaoqing Zhang",
+        "Zijun Yao"
+      ],
+      "year": 2025,
+      "source": "Computers & Geosciences",
+      "ref": 102,
+      "topic": "Topography",
+      "doi": "10.1016/j.cageo.2025.105857",
+      "url": "https://doi.org/10.1016/j.cageo.2025.105857",
+      "old": "Siamese-topographic-generation-model-a-deep-learning-model-for-generating-antarctic-subglacial-topography-2025.md",
+      "file": "papers/03-ice-bed/2025-stgm.md",
+      "originalTitle": "Siamese topographic generation model: A deep learning model for generating Antarctic subglacial topography with fine details"
+    },
+    {
+      "id": 61,
+      "slug": "ssigan",
+      "group": "d",
+      "also": [
+        "m"
+      ],
+      "title": "Signal similarity-informed generative adversarial network for prediction of basal wetness conditions in Antarctica: a case study in the AGAP region",
+      "author": "Ma",
+      "authors": [
+        "Qian Ma",
+        "Tong Hao",
+        "Wenhao Luo",
+        "Tiantian Feng",
+        "Kenichi Matsuoka",
+        "Chen Lv",
+        "Jiaying Zhou"
+      ],
+      "year": 2026,
+      "source": "Philosophical Transactions of the Royal Society A: Mathematical, Physical and Engineering Sciences",
+      "ref": 4,
+      "topic": "Bed wetness",
+      "doi": "10.1098/rsta.2025.0088",
+      "url": "https://doi.org/10.1098/rsta.2025.0088",
+      "old": "Signal-similarity-informed-generative-adversarial-network-for-prediction-of-basal-wetness-conditions-2026.md",
+      "file": "papers/04-basal-environments/2026-ssigan.md",
+      "originalTitle": "Signal similarity-informed generative adversarial network for prediction of basal wetness conditions in Antarctica: a case study in the AGAP region"
+    },
+    {
+      "id": 62,
+      "slug": "skip-wavenet",
+      "group": "a",
+      "also": [],
+      "title": "Skip-WaveNet: a wavelet based multi-scale architecture to trace snow layers in radar echograms",
+      "author": "Varshney",
+      "authors": [
+        "Debvrat Varshney",
+        "Masoud Yari",
+        "Oluwanisola Ibikunle",
+        "Jilu Li",
+        "John Paden",
+        "Aryya Gangopadhyay",
+        "Maryam Rahnemoonfar"
+      ],
+      "year": 2024,
+      "source": "Environmental Data Science",
+      "ref": 78,
+      "topic": "Snow layers",
+      "doi": "10.1017/eds.2024.25",
+      "url": "https://doi.org/10.1017/eds.2024.25",
+      "old": "Skip-WaveNet-a-wavelet-based-multi-scale-architecture-to-trace-snow-layers-in-radar-echograms-2025.md",
+      "file": "papers/01-surface-firn/2024-skip-wavenet.md",
+      "originalTitle": "Skip-WaveNet: a wavelet based multi-scale architecture to trace snow layers in radar echograms"
+    },
+    {
+      "id": 63,
+      "slug": "smart-tracking",
+      "group": "b",
+      "also": [
+        "a"
+      ],
+      "title": "Smart Tracking of Internal Layers of Ice in Radar Data via Multi-Scale Learning",
+      "author": "Yari",
+      "authors": [
+        "Masoud Yari",
+        "Maryam Rahnemoonfar",
+        "John Paden",
+        "Ibikunle Oluwanisola",
+        "Lora Koenig",
+        "Lynn Montgomery"
+      ],
+      "year": 2019,
+      "source": "2019 IEEE International Conference on Big Data (Big Data)",
+      "ref": 85,
+      "topic": "Layer tracing",
+      "doi": "10.1109/bigdata47090.2019.9006083",
+      "url": "https://doi.org/10.1109/bigdata47090.2019.9006083",
+      "old": "Smart-tracking-of-internal-layers-of-ice-in-radar-data-via-multi-scale-learning-2019.md",
+      "file": "papers/02-englacial-layers/2019-smart-tracking.md",
+      "originalTitle": "Smart Tracking of Internal Layers of Ice in Radar Data via Multi-Scale Learning"
+    },
+    {
+      "id": 64,
+      "slug": "snow-echo-tracker",
+      "group": "a",
+      "also": [],
+      "title": "Snow Radar Echogram Layer Tracker: Deep Neural Networks for radar data from NASA Operation IceBridge",
+      "author": "Ibikunle",
+      "authors": [
+        "Oluwanisola Ibikunle",
+        "Hara Madhav Talasila",
+        "Debvrat Varshney",
+        "John D. Paden",
+        "Jilu Li",
+        "Maryam Rahnemoonfar"
+      ],
+      "year": 2023,
+      "source": "2023 IEEE Radar Conference (RadarConf23)",
+      "ref": 83,
+      "topic": "Snow layers",
+      "doi": "10.1109/radarconf2351548.2023.10149734",
+      "url": "https://doi.org/10.1109/radarconf2351548.2023.10149734",
+      "old": "Snow-radar-echogram-layer-tracker-deep-neural-networks-for-radar-data-from-NASA-Operation-IceBridge-2023.md",
+      "file": "papers/01-surface-firn/2023-snow-echo-tracker.md",
+      "originalTitle": "Snow radar echogram layer tracker deep neural networks for radar data from NASA Operation IceBridge"
+    },
+    {
+      "id": 65,
+      "slug": "snow-tracking",
+      "group": "a",
+      "also": [],
+      "title": "Snow Radar Layer Tracking Using Iterative Neural Network Approach",
+      "author": "Ibikunle",
+      "authors": [
+        "Oluwanisola Ibikunle",
+        "John Paden",
+        "Maryam Rahnemoonfar",
+        "David Crandall",
+        "Masoud Yari"
+      ],
+      "year": 2020,
+      "source": "IGARSS 2020 - 2020 IEEE International Geoscience and Remote Sensing Symposium",
+      "ref": 77,
+      "topic": "Snow layers",
+      "doi": "10.1109/igarss39084.2020.9323957",
+      "url": "https://doi.org/10.1109/igarss39084.2020.9323957",
+      "old": "Snow-radar-layer-tracking-using-iterative-neural-network-approach-2020.md",
+      "file": "papers/01-surface-firn/2020-snow-tracking.md",
+      "originalTitle": "Snow Radar Layer Tracking Using Iterative Neural Network Approach"
+    },
+    {
+      "id": 66,
+      "slug": "tssa",
+      "group": "m",
+      "also": [
+        "c"
+      ],
+      "title": "TSSA: Two-Step Semi-Supervised Annotation for Radargrams on the Greenland Ice Sheet",
+      "author": "Jebeli",
+      "authors": [
+        "Atefeh Jebeli",
+        "Bayu Adhi Tama",
+        "Vandana P. Janeja",
+        "Nicholas Holschuh",
+        "Claire Jensen",
+        "Mathieu Morlighem",
+        "Joseph A. MacGregor",
+        "Mark A. Fahnestock"
+      ],
+      "year": 2023,
+      "source": "IGARSS 2023 - 2023 IEEE International Geoscience and Remote Sensing Symposium",
+      "ref": 0,
+      "topic": "Annotation",
+      "doi": "10.1109/igarss52108.2023.10282880",
+      "url": "https://doi.org/10.1109/igarss52108.2023.10282880",
+      "old": "TSSA-two-step-semi-supervised-annotation-for-radargrams-on-the-Greenland-ice-sheet-2023.md",
+      "file": "papers/05-shared-methods/2023-tssa.md",
+      "originalTitle": "TSSA: Two-Step Semi-Supervised Annotation for Radargrams on the Greenland Ice Sheet"
+    },
+    {
+      "id": 67,
+      "slug": "semi-supervised-layers",
+      "group": "b",
+      "also": [],
+      "title": "Tracing Englacial Layers in Radargram via Semi-supervised Method: A Preliminary Result",
+      "author": "Jebeli",
+      "authors": [
+        "Atefeh Jebeli",
+        "Bayu Adhi Tama",
+        "Sanjay Purushotham",
+        "Vandana P. Janeja"
+      ],
+      "year": 2024,
+      "source": "Proceedings of the AAAI Symposium Series",
+      "ref": 91,
+      "topic": "Layer tracing",
+      "doi": "10.1609/aaaiss.v2i1.27653",
+      "url": "https://doi.org/10.1609/aaaiss.v2i1.27653",
+      "old": "Tracing-englacial-layers-in-radargram-via-semi-supervised-method-a-preliminary-result-2023.md",
+      "file": "papers/02-englacial-layers/2024-semi-supervised-layers.md",
+      "originalTitle": "Tracing Englacial Layers in Radargram via Semi-supervised Method: A Preliminary Result"
+    },
+    {
+      "id": 68,
+      "slug": "transsounder",
+      "group": "m",
+      "also": [],
+      "title": "TransSounder: A Hybrid TransUNet-TransFuse Architectural Framework for Semantic Segmentation of Radar Sounder Data",
+      "author": "Ghosh",
+      "authors": [
+        "Raktim Ghosh",
+        "Francesca Bovolo"
+      ],
+      "year": 2022,
+      "source": "IEEE Transactions on Geoscience and Remote Sensing",
+      "ref": 115,
+      "topic": "Segmentation",
+      "doi": "10.1109/tgrs.2022.3180761",
+      "url": "https://doi.org/10.1109/tgrs.2022.3180761",
+      "old": "TransSounder-a-hybrid-TransUNet-TransFuse-architectural-framework-for-semantic-segmentation-of-radar-sounder-data-2022.md",
+      "file": "papers/05-shared-methods/2022-transsounder.md",
+      "originalTitle": "TransSounder: A Hybrid TransUNet-TransFuse Architectural Framework for Semantic Segmentation of Radar Sounder Data"
+    },
+    {
+      "id": 69,
+      "slug": "urs",
+      "group": "m",
+      "also": [],
+      "title": "URS: An Unsupervised Radargram Segmentation Network Based on Self-Supervised ViT With Contrastive Feature Learning Framework",
+      "author": "Ghosh",
+      "authors": [
+        "Raktim Ghosh",
+        "Francesca Bovolo"
+      ],
+      "year": 2024,
+      "source": "IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing",
+      "ref": 113,
+      "topic": "Representation learning",
+      "doi": "10.1109/jstars.2024.3447879",
+      "url": "https://doi.org/10.1109/jstars.2024.3447879",
+      "old": "URS-an-unsupervised-radargram-segmentation-network-based-on-self-supervised-ViT-with-contrastive-feature-learning-framework-2024.md",
+      "file": "papers/05-shared-methods/2024-urs.md",
+      "originalTitle": "URS: An Unsupervised Radargram Segmentation Network Based on Self-Supervised ViT With Contrastive Feature Learning Framework"
+    },
+    {
+      "id": 70,
+      "slug": "snacc-dml",
+      "group": "a",
+      "also": [
+        "b"
+      ],
+      "title": "Airborne Radar Reveals Area‐Wide Decadal Increase of Surface Mass Balance on the Plateau in Dronning Maud Land, East Antarctica",
+      "author": "Zuhr",
+      "authors": [
+        "Alexandra M. Zuhr",
+        "Steven Franke",
+        "Olaf Eisen",
+        "Daniel Steinhage",
+        "Veit Helm",
+        "Maria Hörhold",
+        "Johannes Freitag",
+        "Reinhard Drews"
+      ],
+      "year": 2026,
+      "source": "Geophysical Research Letters 53",
+      "ref": 0,
+      "topic": "Accumulation",
+      "doi": "10.1029/2025gl118985",
+      "url": "https://doi.org/10.1029/2025gl118985",
+      "file": "papers/01-surface-firn/2026-snacc-dml.md",
+      "status": "Journal article",
+      "region": "Dronning Maud Land",
+      "regionCN": "毛德皇后地",
+      "summary": [
+        "Five radar horizons and firn cores constrain changes in surface mass balance from 1209 to 2024 along about 3,000 km of airborne profiles.",
+        "研究团队结合约 3,000 km 机载雷达测线、五条反射层和粒雪芯，重建了 1209 至 2024 年的表面物质平衡。"
+      ],
+      "scope": [
+        "The roughly 21% increase after 1977 is relative to the earlier mean on the surveyed plateau. Its spatial coverage matters when comparing regions.",
+        "1977 年之后较此前长期均值增加约 21%。这个估计适用于调查覆盖的高原区，不能外推至整个南极。"
+      ],
+      "added": "2026-12-22"
+    },
+    {
+      "id": 71,
+      "slug": "crevasse-domain",
+      "group": "a",
+      "also": [
+        "m"
+      ],
+      "title": "A domain-adversarial wavelet residual network for crevasse detection using ground-penetrating radar",
+      "author": "Ji",
+      "authors": [
+        "Dezheng Ji",
+        "Deyuan Chen",
+        "Bo Zhao",
+        "Yan Liu",
+        "Xiangbin Cui",
+        "Xiaojun Liu"
+      ],
+      "year": 2026,
+      "source": "Journal of Radars",
+      "ref": 0,
+      "topic": "Crevasses",
+      "doi": "10.12000/JR25237",
+      "url": "https://radars.ac.cn/article/doi/10.12000/JR25237",
+      "file": "papers/01-surface-firn/2026-crevasse-domain.md",
+      "status": "In press",
+      "region": "McMurdo & Greenland",
+      "regionCN": "麦克默多剪切带与格陵兰",
+      "summary": [
+        "Wavelet features and domain-adversarial training help distinguish crevasses from snow layers in ground-penetrating radar records from two polar regions.",
+        "利用小波特征和域对抗训练，区分探地雷达上的冰裂隙与连续雪层。数据来自南极麦克默多剪切带与格陵兰。"
+      ],
+      "scope": [
+        "The reported F1 score of 95.50% is for the study protocol across these data. It should not be quoted as an Antarctic-only score.",
+        "文中报告的 F1 为 95.50%，引用时应交代两地数据的实验设置，不能写成南极单区成绩。"
+      ],
+      "added": "2026-12-22"
+    },
+    {
+      "id": 72,
+      "slug": "gpr-crevasses",
+      "group": "a",
+      "also": [],
+      "title": "Ground-penetrating radar images of near-surface glacial crevasses in Antarctica: a review and new data",
+      "author": "Sukhanova",
+      "authors": [
+        "Anastasiia Sukhanova",
+        "Sergey Popov",
+        "Marina Kashkevich",
+        "Margarita Stepanova",
+        "Ripul Ghosh"
+      ],
+      "year": 2026,
+      "source": "Advances in Polar Science 37(3), 293–306",
+      "ref": 0,
+      "topic": "Crevasses",
+      "doi": "10.12429/j.advps.2026.0040",
+      "url": "https://aps.chinare.org.cn/article/doi/10.12429/j.advps.2026.0040",
+      "file": "papers/01-surface-firn/2026-gpr-crevasses.md",
+      "status": "Journal article",
+      "region": "Coastal East Antarctica",
+      "regionCN": "东南极沿岸",
+      "summary": [
+        "Field profiles from several Antarctic stations and numerical models show how crevasses can appear as diffraction hyperbolas in ice or interruptions of layering in firn.",
+        "综合南极多个站点的实测剖面与数值模拟，裂隙在冰体中可形成绕射双曲线，在粒雪中也可表现为层理中断或反射减弱。"
+      ],
+      "scope": [
+        "Use these signatures to inspect labels across acquisition frequencies and surface conditions. The work does not establish a detector score.",
+        "可借此检查不同频率和表层条件下的裂隙标注。文中观察到的特征不能直接当作检测模型的性能指标。"
+      ],
+      "added": "2026-12-22"
+    },
+    {
+      "id": 73,
+      "slug": "edml-chronology",
+      "group": "b",
+      "also": [],
+      "title": "Age–depth distribution in western Dronning Maud Land, East Antarctica, and Antarctic-wide comparisons of internal reflection horizons",
+      "author": "Franke",
+      "authors": [
+        "Steven Franke",
+        "Daniel Steinhage",
+        "Veit Helm",
+        "Alexandra M. Zuhr",
+        "Julien A. Bodart",
+        "Olaf Eisen",
+        "Paul Bons"
+      ],
+      "year": 2025,
+      "source": "The Cryosphere 19, 1153–1180",
+      "ref": 0,
+      "topic": "Horizon tracing",
+      "doi": "10.5194/tc-19-1153-2025",
+      "url": "https://doi.org/10.5194/tc-19-1153-2025",
+      "file": "papers/02-englacial-layers/2025-edml-chronology.md",
+      "status": "Journal article",
+      "region": "Western Dronning Maud Land",
+      "regionCN": "毛德皇后地西部",
+      "summary": [
+        "Radar profiles from multiple instruments were tied to the EDML ice core. Nine traced horizons span ages from 4.8 to 91 thousand years across roughly 450,000 km².",
+        "通过 EDML 冰芯对多套雷达系统的剖面定年，在约 45 万平方千米内追踪九条反射层，年龄范围为距今 4,800 至 91,000 年。"
+      ],
+      "scope": [
+        "The published horizons include uncertainty estimates. Distinguish a confident geometric pick from a well-constrained age.",
+        "配套数据给出了不确定性。评价时要分开考察反射层位置是否准确和层位年龄是否可靠。"
+      ],
+      "added": "2026-12-22"
+    },
+    {
+      "id": 74,
+      "slug": "isochrone-constraints",
+      "group": "b",
+      "also": [],
+      "title": "Radar isochrones as constraints on paleo–ice-sheet model simulations in two off-divide regions of East Antarctica",
+      "author": "Bodart",
+      "authors": [
+        "Julien A. Bodart",
+        "Vjeran Višnjević",
+        "Steven Franke",
+        "Veit Helm",
+        "Olaf Eisen",
+        "Antoine Hermant",
+        "Alexandra M. Zuhr",
+        "Daniel Steinhage",
+        "Johannes C. R. Sutter"
+      ],
+      "year": 2026,
+      "source": "The Cryosphere 20, 1379–1404",
+      "ref": 0,
+      "topic": "Layer geometry",
+      "doi": "10.5194/tc-20-1379-2026",
+      "url": "https://doi.org/10.5194/tc-20-1379-2026",
+      "file": "papers/02-englacial-layers/2026-isochrone-constraints.md",
+      "status": "Journal article",
+      "region": "Wilkes Basin & Dronning Maud Land",
+      "regionCN": "威尔克斯冰下盆地与毛德皇后地",
+      "summary": [
+        "Observed isochrones test palaeo-ice-sheet simulations that reproduce similar present-day geometries. A horizon about 91,000 years old helps distinguish their histories.",
+        "若不同模拟都能再现现代冰盖形态，约 9.1 万年前的实测等时层仍可帮助辨别它们重建的演化历史。"
+      ],
+      "scope": [
+        "This application tests ice-sheet simulations using dated horizons. It is a downstream use of layer traces.",
+        "研究使用已定年的反射层来检验冰盖演化模拟，展示了层位追踪结果的下游用途。"
+      ],
+      "added": "2026-12-22"
+    },
+    {
+      "id": 75,
+      "slug": "repeat-lines",
+      "group": "b",
+      "also": [
+        "m"
+      ],
+      "title": "Self-supervised deep learning for bitemporal change detection in polar radar sounder data",
+      "author": "Donini",
+      "authors": [
+        "Elena Donini",
+        "Francesca Bovolo"
+      ],
+      "year": 2026,
+      "source": "Proceedings of SPIE 14282, 142820Z",
+      "ref": 0,
+      "topic": "Change detection",
+      "doi": "10.1117/12.3117033",
+      "url": "https://doi.org/10.1117/12.3117033",
+      "file": "papers/02-englacial-layers/2026-repeat-lines.md",
+      "status": "Conference paper",
+      "region": "Antarctica · MCoRDS-3",
+      "regionCN": "南极重复测线",
+      "summary": [
+        "The authors register 2014 and 2016 radargrams from the same flight path. A reconstruction network trained on the reference survey provides features for change-vector analysis.",
+        "配准 2014 和 2016 年同一航迹上的 MCoRDS-3 剖面，用参考期训练的重建网络提取特征，再分析变化向量。"
+      ],
+      "scope": [
+        "The comparison uses one radar system. Registration errors and differences between instruments remain separate transfer questions.",
+        "该实验比较同一系统的两期观测。跨系统迁移和配准误差的影响仍需分别评估。"
+      ],
+      "added": "2026-12-22"
+    },
+    {
+      "id": 76,
+      "slug": "dome-c-ensemble",
+      "group": "c",
+      "also": [
+        "d"
+      ],
+      "title": "Improved subglacial boundary conditions near Dome C, Antarctica, through rigorous integration of multi-campaign radar data and an ensemble stochastic simulation approach",
+      "author": "Shackleton",
+      "authors": [
+        "Calvin Shackleton",
+        "Kenichi Matsuoka",
+        "Brett Fraysher",
+        "Joohan Lee",
+        "Jørgen Dall",
+        "Allain Rapadas",
+        "Prasad Gogineni",
+        "Drew Taylor",
+        "Hyeon Tae Ju",
+        "Changhyun Chung",
+        "Anders Kusk"
+      ],
+      "year": 2026,
+      "source": "The Cryosphere 20, 6477–6500",
+      "ref": 0,
+      "topic": "Topography",
+      "doi": "10.5194/tc-20-6477-2026",
+      "url": "https://doi.org/10.5194/tc-20-6477-2026",
+      "file": "papers/03-ice-bed/2026-dome-c-ensemble.md",
+      "status": "Journal article",
+      "region": "Dome C",
+      "regionCN": "冰穹 C",
+      "summary": [
+        "Cross-checked radar thickness measurements from several campaigns support an ensemble of 500 m bed elevation and thickness grids near Dome C.",
+        "研究团队交叉核验多次航测的雷达冰厚，生成了冰穹 C 附近网格间距为 500 m 的冰厚与床面高程集合。"
+      ],
+      "scope": [
+        "Predicted outflow from Lake Concordia still depends on the bed realization. The ensemble exposes uncertainty that one interpolated surface would hide.",
+        "不同床面实现下，康科迪亚湖的出流方向仍有差异。使用单一地形表面会掩盖这部分不确定性。"
+      ],
+      "added": "2026-12-22"
+    },
+    {
+      "id": 77,
+      "slug": "frequency-spatial-picking",
+      "group": "c",
+      "also": [],
+      "title": "An Automatic Frequency–Spatial Deep Learning Framework for Continuous Ice–Bed Interface Extraction From Ice-Penetrating Radar Data",
+      "author": "Ma",
+      "authors": [
+        "Qian Ma",
+        "Tong Hao",
+        "Wenhao Luo",
+        "Juergen Oberst",
+        "Tiantian Feng",
+        "Kenichi Matsuoka",
+        "Jiaying Zhou",
+        "Chen Lv"
+      ],
+      "year": 2027,
+      "source": "IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing 20, 896–910",
+      "ref": 0,
+      "topic": "Boundary detection",
+      "doi": "10.1109/jstars.2026.3737083",
+      "url": "https://doi.org/10.1109/jstars.2026.3737083",
+      "file": "papers/03-ice-bed/2027-frequency-spatial-picking.md",
+      "status": "2027 issue",
+      "region": "Airborne ice-penetrating radar",
+      "regionCN": "机载冰雷达",
+      "summary": [
+        "Ma and colleagues address continuous ice–bed picking by combining frequency information with the spatial structure of radar echoes along a profile.",
+        "Ma 等联合利用回波频率信息和沿测线的空间结构，提取连续的冰底界面。"
+      ],
+      "scope": [
+        "The publisher has assigned this article to volume 20, pages 896–910, with a 2027 issue year. The DOI record was created in 2026. The profile shown on this site uses picks stored with the observations.",
+        "出版记录为 2027 年第 20 卷第 896–910 页，DOI 登记于 2026 年。本站案例中的拾取线取自雷达文件，不能据此评价模型性能。"
+      ],
+      "added": "2026-12-22"
+    },
+    {
+      "id": 78,
+      "slug": "lake-floor-radiometry",
+      "group": "d",
+      "also": [],
+      "title": "Radiometric characterization of Antarctic subglacial lake floor reflections",
+      "author": "Conger",
+      "authors": [
+        "Briar Conger",
+        "Jamin Greenbaum",
+        "Dustin M. Schroeder",
+        "Emma J. MacKie",
+        "Riley Culberg"
+      ],
+      "year": 2026,
+      "source": "Journal of Glaciology 72, e113",
+      "ref": 0,
+      "topic": "Lake detection",
+      "doi": "10.1017/jog.2026.10212",
+      "url": "https://doi.org/10.1017/jog.2026.10212",
+      "file": "papers/04-basal-environments/2026-lake-floor-radiometry.md",
+      "status": "Journal article",
+      "region": "Antarctic subglacial lakes",
+      "regionCN": "南极冰下湖",
+      "summary": [
+        "On historical 60 MHz radar film, the authors identify secondary reflections from the floors of eight subglacial lakes. The first and second returns correspond to different interfaces.",
+        "研究人员在历史 60 MHz 雷达胶片中识别出八座冰下湖的湖底次级反射。第一道反射来自冰水界面，较晚到达的回波可能来自湖底。"
+      ],
+      "scope": [
+        "Propagation losses and system clutter can obscure a second return. Its absence alone cannot rule out water.",
+        "传播损耗和系统杂波都可能掩盖第二道回波。仅凭缺少次级反射不能排除水体。"
+      ],
+      "added": "2026-12-22"
+    },
+    {
+      "id": 79,
+      "slug": "vhf-simulations",
+      "group": "d",
+      "also": [
+        "m"
+      ],
+      "title": "Physics-Driven Semi-Supervised Classification of Earth’s Polar Basal Ice Interfaces in VHF Radar Sounder Data",
+      "author": "Thakur",
+      "authors": [
+        "Sanchari Thakur",
+        "Lorenzo Bruzzone"
+      ],
+      "year": 2026,
+      "source": "IEEE Transactions on Geoscience and Remote Sensing 64, 4302822",
+      "ref": 0,
+      "topic": "Basal classification",
+      "doi": "10.1109/tgrs.2026.3716332",
+      "url": "https://doi.org/10.1109/tgrs.2026.3716332",
+      "file": "papers/04-basal-environments/2026-vhf-simulations.md",
+      "status": "Journal article",
+      "region": "Simulated VHF profiles",
+      "regionCN": "模拟星载 VHF 剖面",
+      "summary": [
+        "Physically motivated features and a small labelled subset initialize a mixture model for ice over rock, fresh water or ocean. The trained classifier is then applied to Greenland simulations.",
+        "使用具有物理意义的特征和少量标注初始化混合模型，区分冰岩、冰与淡水、冰与海水三类界面，并迁移至格陵兰模拟数据。"
+      ],
+      "scope": [
+        "All spaceborne radargrams here are simulated. The reported transfer should be evaluated separately on measurements.",
+        "结果来自模拟的星载雷达剖面。真实观测上的跨区域效果仍需独立检验。"
+      ],
+      "added": "2026-12-22"
+    },
+    {
+      "id": 80,
+      "slug": "dome-a-basal-units",
+      "group": "d",
+      "also": [
+        "b"
+      ],
+      "title": "Basal unit radar characteristics at the southern flank of Dome A, East Antarctica",
+      "author": "Yan",
+      "authors": [
+        "Shuai Yan",
+        "Duncan A. Young",
+        "Donald D. Blankenship",
+        "Tyler J. Fudge",
+        "Duyi Li",
+        "Laura Lindzey",
+        "Hunter Reeves",
+        "Alejandra Vega-Gonzalez",
+        "Shivangini Singh",
+        "Megan Kerr",
+        "Emily Wilbur",
+        "Michelle Koutnik"
+      ],
+      "year": 2026,
+      "source": "The Cryosphere 20, 453–465",
+      "ref": 111,
+      "topic": "Basal units",
+      "doi": "10.5194/tc-20-453-2026",
+      "url": "https://doi.org/10.5194/tc-20-453-2026",
+      "file": "papers/04-basal-environments/2026-dome-a-basal-units.md",
+      "status": "Journal article",
+      "region": "Southern flank of Dome A",
+      "regionCN": "冰穹 A 南侧",
+      "summary": [
+        "Manual tracing and delay–Doppler analysis of COLDEX flight lines distinguish sharp upper boundaries of basal units from those that fade into the overlying ice.",
+        "结合 COLDEX 实测测线的人工追踪与时延–多普勒分析，区分冰底单元上边界突变和向上逐渐消隐两类形态。"
+      ],
+      "scope": [
+        "Signal attenuation is a possible reason for disappearing scattering. The review already cites this field study as reference 111.",
+        "散射信号消失可能与衰减有关，不能直接推断结构消失。该实测研究已列入综述参考文献 [111]，本次补录到资源库。"
+      ],
+      "added": "2026-12-22"
+    },
+    {
+      "id": 81,
+      "slug": "cycors",
+      "group": "m",
+      "also": [
+        "b"
+      ],
+      "title": "CyCoRS: a self-supervised representation learning method for radar sounder data analysis",
+      "author": "Dal Corso",
+      "authors": [
+        "Jordy Dal Corso",
+        "Lorenzo Bruzzone"
+      ],
+      "year": 2025,
+      "source": "Proceedings of SPIE 13670",
+      "ref": 0,
+      "topic": "Representation learning",
+      "doi": "10.1117/12.3069579",
+      "url": "https://doi.org/10.1117/12.3069579",
+      "file": "papers/05-shared-methods/2025-cycors.md",
+      "status": "Conference paper",
+      "region": "Radar sounder profiles",
+      "regionCN": "雷达测深剖面",
+      "summary": [
+        "CyCoRS learns pixel representations without manual labels by enforcing consistency across neighbouring A-scans. The same features support layer tracking and semantic segmentation.",
+        "CyCoRS 利用相邻 A 扫描间的循环一致性，无需人工标注即可学习像素表征，并将同一组特征用于层位追踪和语义分割。"
+      ],
+      "scope": [
+        "This is evidence for feature reuse across two tasks. The published abstract does not establish generalization across Antarctic radar systems.",
+        "这项工作支持跨任务特征复用。公开摘要未给出跨南极雷达系统泛化的验证。"
+      ],
+      "added": "2026-12-22"
+    },
+    {
+      "id": 82,
+      "slug": "spatial-few-shot",
+      "group": "m",
+      "also": [],
+      "title": "A Spatially Aware Few-Shot Approach to Classification of Radar Sounder Data",
+      "author": "Yebasse",
+      "authors": [
+        "Milkisa T. Yebasse",
+        "Lorenzo Bruzzone"
+      ],
+      "year": 2025,
+      "source": "IEEE Transactions on Geoscience and Remote Sensing 63, 5102814",
+      "ref": 0,
+      "topic": "Few-shot learning",
+      "doi": "10.1109/tgrs.2025.3546160",
+      "url": "https://doi.org/10.1109/tgrs.2025.3546160",
+      "file": "papers/05-shared-methods/2025-spatial-few-shot.md",
+      "status": "Journal article",
+      "region": "Antarctic MCoRDS",
+      "regionCN": "南极 MCoRDS",
+      "summary": [
+        "Few-shot classification uses vertical neighbourhoods and sequential context to label radar pixels in new Antarctic surveys with a small support set.",
+        "利用垂向邻域与序列信息，用少量支持样本对南极新航次的雷达像素分类。"
+      ],
+      "scope": [
+        "The experiments concern different regions observed with MCoRDS. A new radar system would pose a separate test.",
+        "实验考察 MCoRDS 在不同区域的数据。面对其他雷达系统时，仍需另行验证。"
+      ],
+      "added": "2026-12-22"
+    },
+    {
+      "id": 83,
+      "slug": "icibs",
+      "group": "c",
+      "also": [],
+      "title": "ICIBS: Increasing the Context for Ice Boundary Segmentation",
+      "author": "Dreier",
+      "authors": [
+        "Marcel Dreier",
+        "Dakota Pyles",
+        "Nora Gourmelon",
+        "Moritz Koch",
+        "Fei Wu",
+        "Thorsten Seehaus",
+        "Matthias Braun",
+        "Andreas Maier",
+        "Vincent Christlein"
+      ],
+      "year": 2026,
+      "source": "arXiv preprint",
+      "ref": 0,
+      "topic": "Boundary detection",
+      "doi": "10.48550/arXiv.2610.27912",
+      "url": "https://arxiv.org/abs/2610.27912",
+      "file": "papers/03-ice-bed/2026-icibs.md",
+      "status": "Preprint",
+      "region": "West Antarctica & Antarctic Peninsula",
+      "regionCN": "西南极与南极半岛",
+      "summary": [
+        "ICIBS expands the along-track context for ice boundary segmentation and tests the contribution of geographical information using IceAnatomy data.",
+        "ICIBS 扩大沿测线的上下文范围，并利用 IceAnatomy 数据检验地理信息对界面分割的贡献。"
+      ],
+      "scope": [
+        "The regional holdout and standard split use different training designs. Do not interpret their error difference as an isolated effect of geography.",
+        "分区留出实验和标准划分的训练设计不同，不能把误差差异全部归因于地理位置。"
+      ],
+      "added": "2026-12-22"
+    },
+    {
+      "id": 84,
+      "slug": "syntheice",
+      "group": "b",
+      "also": [
+        "m"
+      ],
+      "title": "SyntheIce: A Synthetic Radargram Annotation Benchmark for Englacial Layer Reconstruction",
+      "author": "Hassan",
+      "authors": [
+        "Muhammad Behroze Hassan",
+        "Bayu Adhi Tama",
+        "Sanjay Purushotham",
+        "Vandana P. Janeja"
+      ],
+      "year": 2026,
+      "source": "arXiv preprint",
+      "ref": 0,
+      "topic": "Benchmark",
+      "doi": "10.48550/arXiv.2611.14728",
+      "url": "https://arxiv.org/abs/2611.14728",
+      "file": "papers/02-englacial-layers/2026-syntheice.md",
+      "status": "Preprint",
+      "region": "Synthetic radargrams",
+      "regionCN": "合成雷达剖面",
+      "summary": [
+        "SyntheIce tests whether short fragments can be joined into a continuous layer. Of 600 synthetic radargrams, 150 wide profiles are divided into four adjacent tiles.",
+        "该基准检验算法能否将短片段连接成连续反射层。共 600 幅合成剖面，其中 150 幅宽剖面分别被切成相邻的四块。"
+      ],
+      "scope": [
+        "The tile boundaries give a controlled test for broken traces. Real Antarctic flights introduce other sources of missing echoes.",
+        "相邻切块可以控制跨边界断层的测试条件。南极实测航线中的回波缺失还有其他成因。"
+      ],
+      "added": "2026-12-22"
+    }
+  ],
+  "alternates": [
+    {
+      "id": 8,
+      "to": 9,
+      "old": "Accurate-prediction-of-ice-surface-and-bottom-boundary-based-on-multi-scale-feature-fusion-network-2026.md",
+      "file": "papers/alternate-records/8-original.md",
+      "originalTitle": "Accurate prediction of ice surface and bottom boundary based on multi-scale feature fusion network"
+    },
+    {
+      "id": 58,
+      "to": 57,
+      "old": "Siam-Gabor-ResNet-used-for-crevasse-detection-with-ground-penetrating-radar-data-2025.md",
+      "file": "papers/alternate-records/58-original.md",
+      "originalTitle": "Siam-Gabor-ResNet Used for Crevasse Detection With Ground-Penetrating Radar Data"
+    },
+    {
+      "id": 60,
+      "to": 59,
+      "old": "Siamese-topographic-generation-model-a-deep-learning-model-for-generating-antarctic-subglacial-topography-with-fine-details-2025.md",
+      "file": "papers/alternate-records/60-original.md",
+      "originalTitle": "Siamese topographic generation model: A deep learning model for generating Antarctic subglacial topography with fine details"
+    }
+  ],
+  "checked": "2026-12-22",
+  "branch": "main"
+}
